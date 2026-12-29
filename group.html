@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>임랑 스테이 이용 안내 (단체)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Hahmlet:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#fffdf8; --ink:#2a2723; --sub:#6b6357; --line:#e3ddd0;
+  --accent:#7a5c3e; --deep:#33302b; --soft:#efe9dc;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  font-size:17px; line-height:1.7; word-break:keep-all;
+  padding-bottom:calc(48px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:640px;margin:0 auto}
+.hero{position:relative}
+.hero img{display:block;width:100%;height:62vh;min-height:340px;max-height:560px;object-fit:cover}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.10) 0%,rgba(20,18,15,.05) 45%,rgba(20,18,15,.72) 100%)}
+.hero .cap{position:absolute;left:22px;right:22px;bottom:22px;color:#fff}
+.hero .latin{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.02em;opacity:.92;margin:0 0 6px}
+.hero h1{font-family:Hahmlet,serif;font-weight:600;font-size:30px;line-height:1.25;margin:0;letter-spacing:.01em}
+.hero .sub{font-size:15px;opacity:.9;margin-top:6px}
+section{padding:26px 22px 4px}
+h2{font-family:Hahmlet,serif;font-weight:600;font-size:21px;margin:0 0 4px;letter-spacing:.01em}
+h2 .en{display:block;font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:400;font-size:14px;color:var(--accent);letter-spacing:.03em;margin-bottom:2px}
+.lead{color:var(--sub);font-size:15px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;margin:12px 0}
+.card h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.card p{margin:0}
+.muted{color:var(--sub);font-size:15px}
+ul.dot{margin:8px 0 0;padding:0;list-style:none}
+ul.dot li{position:relative;padding-left:14px;margin:6px 0}
+ul.dot li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+.price{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.price td{padding:11px 0;border-bottom:1px solid var(--line)}
+.price tr:last-child td{border-bottom:0}
+.price td:last-child{text-align:right;font-weight:600}
+.price .when{display:block;color:var(--sub);font-size:14px;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{border-radius:14px;overflow:hidden;background:var(--soft)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.ph.tall img{aspect-ratio:3/4}
+.ph.wide{grid-column:1 / -1}
+.ph.wide img{aspect-ratio:16/10}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin:14px 0}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px;margin:12px 0}
+.note b{font-weight:600}
+.kv{margin:0}
+.kv dt{font-size:14px;color:var(--sub);margin-top:12px}
+.kv dd{margin:2px 0 0;font-weight:500}
+.secret{background:var(--deep);color:#f3efe6;border-radius:16px;padding:18px;margin:12px 0}
+.secret h3{margin:0 0 8px;font-size:17px}
+.secret .hide{display:none}
+.secret .hide.on{display:block}
+.secret dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:16px}
+.secret dt{color:#bdb4a2}
+.secret dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.reveal{appearance:none;border:1px solid #6d675b;background:transparent;color:#f3efe6;font:inherit;font-size:15px;padding:10px 16px;border-radius:999px;min-height:44px}
+.reveal:active{background:#4a453d}
+.attractions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.att{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.att img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.att span{display:block;padding:9px 10px 11px;font-size:14px;line-height:1.45}
+.att b{display:block;font-weight:600;font-size:13px;color:var(--accent);margin-bottom:1px}
+footer{padding:30px 22px 0;text-align:center;color:var(--sub);font-size:14px}
+footer .latin{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:15px;color:var(--accent)}
+a{color:var(--accent)}
+@media (min-width:700px){
+  body{font-size:18px}
+  .hero img{height:56vh}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img src="img/cover.jpg" alt="임랑 스테이 다락이 있는 침실">
+    <div class="veil"></div>
+    <div class="cap">
+      <p class="latin">Live beyond Expectation</p>
+      <h1>임랑 스테이 · 단체</h1>
+      <div class="sub">푸른 산과 맑은 계곡, 경남 양산 배내골</div>
+    </div>
+  </div>
+
+  <section>
+    <p class="lead">태고의 비경을 그대로 간직한 알프스의 한 마을에 자연의 진함을 온전히 느낄 수 있는 곳이 있습니다. 대청마루에서 들리는 자연의 소리와 바람, 지친 마음까지 치유하는 포근한 스파, 특별한 추억이 될 캠핑존. 그동안 느끼지 못했던 쉼의 공간을 느껴보세요.</p>
+  </section>
+
+  <section>
+    <h2><span class="en">Refund Policy</span>환불 규정</h2>
+    <div class="card">
+      <ul class="dot">
+        <li>이용 10일 전 — 100% 환불</li>
+        <li>이용 9 ~ 7일 전 — 50% 환불</li>
+        <li>이용 6일 전 ~ 이용 당일 — 100% 환불 불가</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <b>예약 및 문의</b><br>
+      인스타그램 <b>@imrang_stay</b> · 네이버 <b>임랑 스테이</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Jacuzzi</span>자쿠지</h2>
+    <div class="duo">
+      <div class="ph tall"><img src="img/jacuzzi1.jpg" alt="돌로 마감된 자쿠지 공간"></div>
+      <div class="ph"><img src="img/jacuzzi2.jpg" alt="자쿠지 내부 습식 욕조"></div>
+    </div>
+    <p class="lead">프라이빗한 자쿠지에서 온천욕과 티타임을 즐겨보세요.</p>
+    <div class="card">
+      <ul class="dot">
+        <li>사계절 실내 자쿠지를 <b>무료</b>로 이용할 수 있는 공간입니다</li>
+        <li>물을 다 받으신 후 입욕을 하시면 온천욕 그대로 느낄 수 있습니다</li>
+        <li>제공되는 입욕제는 피로회복, 스트레스 완화, 피부미용, 불면증 해소에 탁월합니다</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Camping Zone</span>캠핑존</h2>
+    <div class="duo">
+      <div class="ph tall"><img src="img/camp2.jpg" alt="천막을 친 글램핑장"></div>
+      <div class="ph"><img src="img/camp1.jpg" alt="돌로 둘러쌓인 화로"></div>
+    </div>
+    <p class="lead">푸른 숲과 하늘을 품은 글램핑장에서 프리미엄 캠핑을 즐겨보세요.</p>
+    <div class="card">
+      <ul class="dot">
+        <li>캠핑관련 모든 용품 및 숯, 장작, 일회용 철망이 제공됩니다</li>
+        <li>하 · 동절기 사용 가능한 냉 · 난방기가 설치되어 있습니다</li>
+        <li>폴딩박스 내 각종 조미료, 가스, 비품류가 있습니다</li>
+        <li><b>바베큐 이용 시 50,000원 추가 · 모닥불 이용 시 30,000원 추가</b>되며, 미 예약자는 출입 및 사용이 불가합니다</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Room Information</span>투숙 안내</h2>
+    <dl class="kv">
+      <dt>입실</dt><dd>PM 3:00</dd>
+      <dt>퇴실</dt><dd>AM 11:00<br><span class="muted">시간 초과 시 시간당 30,000원 추가 (사전 문의 필수)</span></dd>
+      <dt>오시는 길</dt><dd>경남 양산시 원동면 장선1길 31-20 임랑 스테이<br><span class="muted">꼭 '티맵 고속도로 우선'으로 오세요. 대문 안에서 직접 열고 최대 3대까지 주차 가능합니다 (초과 시 사전 연락).</span></dd>
+      <dt>문의</dt><dd>0507-1360-0721</dd>
+    </dl>
+    <div class="card" style="margin-top:16px">
+      <h3>나가실 때</h3>
+      <ul class="dot">
+        <li>문단속 유의 (해충 유입)</li>
+        <li>분리수거 및 그릇 · 집기 정리</li>
+        <li>에어컨 · 보일러 · 조명 오프</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:17px;margin:20px 0 0">제공 물품</h3>
+    <div class="card">
+      <p><b>LIVING</b><br><span class="muted">TV, WIFI, 제네바 스피커, 쇼파, 에어컨</span></p>
+      <p style="margin-top:12px"><b>KITCHEN</b><br><span class="muted">냉장고, 2구 인덕션, 전자렌지, 핸드드립 커피도구, 4인 식기 및 조리도구, 500ml 생수, 티 셋트, 드롱기 전기포트, 와인 오프너</span></p>
+      <p style="margin-top:12px"><b>BATH</b><br><span class="muted">르라보 어메니티(샴푸 · 컨디셔너 · 바디워시), 일회용 바디스펀지, 페이스타올, 바스 타올, 다이슨 드라이어, 바스가운</span></p>
+    </div>
+    <div class="ph wide" style="margin-top:12px"><img src="img/tea.jpg" alt="티 셋트가 놓인 선반"></div>
+  </section>
+
+  <section>
+    <h2><span class="en">Around</span>주변 편의시설</h2>
+    <div class="card">
+      <ul class="dot">
+        <li>이마트24 편의점 — 차 5분<br><span class="muted">양산시 상북면 이천리 배내로 1067</span></li>
+        <li>하북농협 하나로마트 — 차 15분<br><span class="muted">양산시 하북면 통도사로 18</span></li>
+        <li>배달 업체는 없습니다</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Good to know</span>당부 말씀</h2>
+    <div class="card">
+      <ul class="dot">
+        <li>비대면 입실입니다.</li>
+        <li>예약 게스트 외 방문객 · 반려동물은 출입 및 투숙이 불가합니다. (환불 없이 퇴실)</li>
+        <li>입 · 퇴실 후 대문을 잠가 주세요. 해충 유입 방지를 위해 현관문은 항상 닫아 주세요.</li>
+        <li>마당 조명은 오후 10시에 자동 소등됩니다.</li>
+        <li>CCTV가 설치되어 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="secret">
+      <h3>출입 비밀번호 · 와이파이</h3>
+      <button class="reveal" id="rv" type="button">눌러서 보기</button>
+      <div class="hide" id="pw">
+        <dl>
+          <dt>대문</dt><dd>예약자 휴대폰번호 뒷4자리 *</dd>
+          <dt>본채</dt><dd>7451*</dd>
+          <dt>별채</dt><dd>2981*</dd>
+          <dt>와이파이</dt><dd>5zhaaxb333</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>시설 이용</h3>
+      <ul class="dot">
+        <li>배내골 상수도 보호구역의 소독 지하수를 사용합니다. 비 온 뒤에는 물이 혼탁할 수 있습니다.</li>
+        <li>기름보일러 — 온수 이용 시 꼭 온수 버튼을 눌러 주세요. 가동 5분 후 사용, 하절기 온수버튼, 동절기 실내난방 자동 컨트롤 · 자쿠지 온수버튼 후 사용</li>
+        <li>자쿠지 — 물을 받는 데 2~3시간이 소요됩니다. 사용 후 배수하고 창을 열어 환기해 주세요.</li>
+        <li>동절기 야외 개수대 물은 동파 방지로 틀어 놓습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Safety</span>안전 · 주의 사항</h2>
+    <div class="card">
+      <ul class="dot">
+        <li>타일이 미끄러울 수 있으니 주의해 주세요.</li>
+        <li>실내에서 생선 · 육류 조리는 금지입니다.</li>
+        <li>밤 10시 이후 야외에서는 절대 정숙해 주세요.</li>
+        <li>전 공간 금연 (전자담배 포함)</li>
+        <li>개인 화구 · 양초는 금지입니다.</li>
+        <li>다락 계단과 난간에 주의해 주세요.</li>
+        <li>야외 캠핑존에서는 화재에 주의해 주세요.</li>
+        <li>동절기 난로는 1~2시간 간격으로 환기하고, 비닐천막을 주의해 주세요.</li>
+        <li>어메니티 · 집기를 반출할 수 없으며, 파손 시 배상비용이 청구됩니다.</li>
+        <li>아이 동반 시 보호자가 동반해 주세요. 부주의 사고에 대한 법적 책임은 없습니다.</li>
+        <li>상업 촬영 · 대관은 사전 연락 바랍니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Tourist Attraction</span>인근 볼거리</h2>
+    <div class="attractions">
+      <div class="att"><img src="img/ganwoljae.jpg" alt="영남 알프스 간월재"><span><b>차량 10분</b>영남 알프스 간월재</span></div>
+      <div class="att"><img src="img/falls.jpg" alt="철구소계곡"><span><b>차량 5분</b>철구소계곡 · 철구소매점</span></div>
+      <div class="att"><img src="img/dam.jpg" alt="밀양댐 전망대"><span><b>차량 20분</b>밀양댐 전망대</span></div>
+      <div class="att"><img src="img/ski.jpg" alt="에덴밸리 레저모아타운"><span><b>차량 15분</b>에덴밸리 레저모아타운 · 루지</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Review Event</span>리뷰 이벤트</h2>
+    <div class="card">
+      <p><b>매달 베스트 리뷰 추첨 · 르라보 랜덤 증정</b></p>
+      <ul class="dot">
+        <li><b>인스타그램</b> — 팔로우 + 태그 (게시물 또는 릴스, 스토리 제외)</li>
+        <li><b>네이버</b> — 블로그 또는 방문자 리뷰</li>
+      </ul>
+      <p class="muted" style="margin-top:10px">둘 중 하나만 참여하셔도 추첨 대상이 됩니다 · <a href="https://instagram.com/imrang_stay" target="_blank" rel="noopener" style="color:var(--accent)">@imrang_stay</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="latin">imrang_stay</div>
+    <div>온전한 평온함, 임랑 스테이</div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('rv').addEventListener('click', function () {
+    var box = document.getElementById('pw');
+    var on = box.classList.toggle('on');
+    this.textContent = on ? '숨기기' : '눌러서 보기';
+  });
+</script>
+</body>
+</html>
