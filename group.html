@@ -196,15 +196,12 @@ a{color:var(--accent)}
       </ul>
     </div>
 
-    <div class="secret">
+    <div class="card">
       <h3>출입 비밀번호 · 와이파이</h3>
-      <button class="reveal" id="rv" type="button">눌러서 보기</button>
-      <div class="hide" id="pw">
-        <dl>
-          <dt>출입 비번</dt><dd>입실 당일 오후 2시 50분경 문자로 발송됩니다.</dd>
-          <dt>와이파이</dt><dd>5zhaaxb333</dd>
-        </dl>
-      </div>
+      <ul class="dot">
+        <li><b>출입 비밀번호</b> — 입실 당일 오후 2시 50분경 문자로 발송됩니다.</li>
+        <li><b>와이파이</b> — <code>5zhaaxb333</code></li>
+      </ul>
     </div>
 
     <div class="card">
@@ -265,12 +262,5 @@ a{color:var(--accent)}
   </footer>
 </div>
 
-<script>
-  document.getElementById('rv').addEventListener('click', function () {
-    var box = document.getElementById('pw');
-    var on = box.classList.toggle('on');
-    this.textContent = on ? '숨기기' : '눌러서 보기';
-  });
-</script>
 </body>
 </html>
