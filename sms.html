@@ -30,10 +30,10 @@ header{margin-bottom:14px}
 .en{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:14px;color:var(--accent)}
 h1{font-family:Hahmlet,serif;font-size:24px;font-weight:600;margin:2px 0 4px}
 .sub{font-size:14px;color:var(--sub);margin:0}
-.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
 .mode-tabs button{
   min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);
-  color:var(--sub);font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+  color:var(--sub);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;
 }
 .mode-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
@@ -86,12 +86,13 @@ pre{
   <header>
     <div class="en">imrang_stay</div>
     <h1>임랑 문자 도우미</h1>
-    <p class="sub">입실 전 · 퇴실(9:00) 문자를 바로 복사해 쓰세요.</p>
+    <p class="sub">입실 전 · 퇴실(9:00) · 청소 실장님 문자를 바로 복사해 쓰세요.</p>
   </header>
 
   <div class="mode-tabs" role="tablist">
     <button type="button" id="mCheckin" class="on">입실 안내</button>
     <button type="button" id="mCheckout">퇴실 (9:00)</button>
+    <button type="button" id="mClean">청소</button>
   </div>
 
   <div class="card" id="ctrlBox">
@@ -130,6 +131,58 @@ pre{
     </div>
   </div>
 
+  <div class="card hide" id="cleanBox">
+    <div class="field" style="margin-top:0">
+      <label for="cDate">청소 날짜 · 요일</label>
+      <input id="cDate" type="text" placeholder="예: 12/31(목)">
+    </div>
+
+    <div class="field" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+      <label>■ 퇴실 팀 (11:00)</label>
+      <div class="row" style="margin-top:6px">
+        <div class="field">
+          <label for="cOutPeople">인원 (명)</label>
+          <input id="cOutPeople" type="number" min="1" value="6">
+        </div>
+        <div class="field" style="display:flex;align-items:flex-end">
+          <button type="button" id="cOutAnnex" style="width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer">본채+별채</button>
+        </div>
+      </div>
+      <div class="chips" style="margin-top:8px">
+        <button type="button" id="cOutBbq" class="on">바베큐 유</button>
+        <button type="button" id="cOutFire">모닥불 무</button>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+      <label>■ 다음 입실 팀 (15:00)</label>
+      <div class="seg" style="margin-top:6px">
+        <button type="button" id="cHasIn" class="on">오늘 입실 있음</button>
+        <button type="button" id="cNoIn">입실 없음 (비움)</button>
+      </div>
+      <div id="cInFields">
+        <div class="row" style="margin-top:10px">
+          <div class="field">
+            <label for="cInPeople">인원 (명)</label>
+            <input id="cInPeople" type="number" min="1" value="4">
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end">
+            <button type="button" id="cInAnnex" style="width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer">본채만</button>
+          </div>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <button type="button" id="cInBbq" class="on">바베큐 유</button>
+          <button type="button" id="cInFire">모닥불 무</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label for="cNote">추가 메모 (선택)</label>
+      <input id="cNote" type="text" placeholder="예: 수건 넉넉히, 이불 1채 추가">
+    </div>
+  </div>
+
   <div class="card">
     <div class="preview-head">
       <span>미리보기</span>
@@ -150,12 +203,34 @@ var state = {
   mode: 'checkin',
   group: false,
   bbq: true,
-  fire: false
+  fire: false,
+  cOutAnnex: true,
+  cOutBbq: true,
+  cOutFire: false,
+  cHasIn: true,
+  cInAnnex: false,
+  cInBbq: true,
+  cInFire: false
 };
 
 var mCheckin = document.getElementById('mCheckin');
 var mCheckout = document.getElementById('mCheckout');
+var mClean = document.getElementById('mClean');
 var ctrlBox = document.getElementById('ctrlBox');
+var cleanBox = document.getElementById('cleanBox');
+var cDate = document.getElementById('cDate');
+var cOutPeople = document.getElementById('cOutPeople');
+var cOutAnnex = document.getElementById('cOutAnnex');
+var cOutBbq = document.getElementById('cOutBbq');
+var cOutFire = document.getElementById('cOutFire');
+var cHasIn = document.getElementById('cHasIn');
+var cNoIn = document.getElementById('cNoIn');
+var cInFields = document.getElementById('cInFields');
+var cInPeople = document.getElementById('cInPeople');
+var cInAnnex = document.getElementById('cInAnnex');
+var cInBbq = document.getElementById('cInBbq');
+var cInFire = document.getElementById('cInFire');
+var cNote = document.getElementById('cNote');
 var tabNormal = document.getElementById('tabNormal');
 var tabGroup = document.getElementById('tabGroup');
 var guestName = document.getElementById('guestName');
@@ -270,30 +345,107 @@ function buildCheckout() {
   ].join('\n');
 }
 
+function buildClean() {
+  var d = cDate.value.trim() || '○/○(○)';
+  var outP = cOutPeople.value.trim() || '2';
+  var outArea = state.cOutAnnex ? '본채+별채' : '본채만';
+  var outOpt = '바베큐 ' + (state.cOutBbq ? '유' : '무') + ' / 모닥불 ' + (state.cOutFire ? '유' : '무');
+
+  var lines = [
+    '[임랑 스테이 · 청소 일정 안내]',
+    '',
+    '실장님, ' + d + ' 청소 일정 전달드립니다 :-)',
+    '',
+    '■ 퇴실 (11:00)',
+    '• ' + outP + '인 · ' + outArea + ' (' + outOpt + ')',
+    ''
+  ];
+
+  if (state.cHasIn) {
+    var inP = cInPeople.value.trim() || '2';
+    var inArea = state.cInAnnex ? '본채+별채' : '본채만';
+    var inOpt = '바베큐 ' + (state.cInBbq ? '유' : '무') + ' / 모닥불 ' + (state.cInFire ? '유' : '무');
+    lines.push('■ 다음 입실 (15:00)');
+    lines.push('• ' + inP + '인 · ' + inArea + ' (' + inOpt + ')');
+  } else {
+    lines.push('■ 다음 입실');
+    lines.push('• 오늘 입실 없음 (비워 둠)');
+  }
+
+  var note = cNote.value.trim();
+  if (note) {
+    lines.push('• 메모: ' + note);
+  }
+
+  lines.push('');
+  lines.push('항상 꼼꼼히 챙겨 주셔서 감사합니다!');
+  return lines.join('\n');
+}
+
 function getCurrentText() {
-  return state.mode === 'checkin' ? buildCheckin() : buildCheckout();
+  if (state.mode === 'checkin') return buildCheckin();
+  if (state.mode === 'checkout') return buildCheckout();
+  return buildClean();
+}
+
+function styleChip(btn, on, onText, offText) {
+  btn.classList.toggle('on', on);
+  btn.textContent = on ? onText : offText;
 }
 
 function render() {
   mCheckin.classList.toggle('on', state.mode === 'checkin');
   mCheckout.classList.toggle('on', state.mode === 'checkout');
-  ctrlBox.classList.toggle('hide', state.mode === 'checkout');
+  mClean.classList.toggle('on', state.mode === 'clean');
+  ctrlBox.classList.toggle('hide', state.mode !== 'checkin');
+  cleanBox.classList.toggle('hide', state.mode !== 'clean');
 
   tabNormal.classList.toggle('on', !state.group);
   tabGroup.classList.toggle('on', state.group);
-  bbqBtn.classList.toggle('on', state.bbq);
-  bbqBtn.textContent = state.bbq ? '바베큐 유' : '바베큐 무';
-  fireBtn.classList.toggle('on', state.fire);
-  fireBtn.textContent = state.fire ? '모닥불 유' : '모닥불 무';
+  styleChip(bbqBtn, state.bbq, '바베큐 유', '바베큐 무');
+  styleChip(fireBtn, state.fire, '모닥불 유', '모닥불 무');
 
-  typeTag.textContent = state.mode === 'checkin'
-    ? ('입실 안내 · ' + (state.group ? '단체용' : '일반용'))
-    : '퇴실 안내 (오전 9시)';
+  cOutAnnex.style.background = state.cOutAnnex ? 'var(--soft)' : '#fff';
+  cOutAnnex.style.borderColor = state.cOutAnnex ? 'var(--accent)' : 'var(--line)';
+  cOutAnnex.style.color = state.cOutAnnex ? 'var(--accent)' : 'var(--ink)';
+  cOutAnnex.textContent = state.cOutAnnex ? '본채+별채' : '본채만';
+  styleChip(cOutBbq, state.cOutBbq, '바베큐 유', '바베큐 무');
+  styleChip(cOutFire, state.cOutFire, '모닥불 유', '모닥불 무');
+
+  cHasIn.classList.toggle('on', state.cHasIn);
+  cNoIn.classList.toggle('on', !state.cHasIn);
+  cInFields.classList.toggle('hide', !state.cHasIn);
+  cInAnnex.style.background = state.cInAnnex ? 'var(--soft)' : '#fff';
+  cInAnnex.style.borderColor = state.cInAnnex ? 'var(--accent)' : 'var(--line)';
+  cInAnnex.style.color = state.cInAnnex ? 'var(--accent)' : 'var(--ink)';
+  cInAnnex.textContent = state.cInAnnex ? '본채+별채' : '본채만';
+  styleChip(cInBbq, state.cInBbq, '바베큐 유', '바베큐 무');
+  styleChip(cInFire, state.cInFire, '모닥불 유', '모닥불 무');
+
+  if (state.mode === 'checkin') {
+    typeTag.textContent = '입실 안내 · ' + (state.group ? '단체용' : '일반용');
+  } else if (state.mode === 'checkout') {
+    typeTag.textContent = '퇴실 안내 (오전 9시)';
+  } else {
+    typeTag.textContent = '청소 일정 (실장님용)';
+  }
   preview.textContent = getCurrentText();
 }
 
 mCheckin.addEventListener('click', function () { state.mode = 'checkin'; render(); });
 mCheckout.addEventListener('click', function () { state.mode = 'checkout'; render(); });
+mClean.addEventListener('click', function () { state.mode = 'clean'; render(); });
+cOutAnnex.addEventListener('click', function () { state.cOutAnnex = !state.cOutAnnex; render(); });
+cOutBbq.addEventListener('click', function () { state.cOutBbq = !state.cOutBbq; render(); });
+cOutFire.addEventListener('click', function () { state.cOutFire = !state.cOutFire; render(); });
+cHasIn.addEventListener('click', function () { state.cHasIn = true; render(); });
+cNoIn.addEventListener('click', function () { state.cHasIn = false; render(); });
+cInAnnex.addEventListener('click', function () { state.cInAnnex = !state.cInAnnex; render(); });
+cInBbq.addEventListener('click', function () { state.cInBbq = !state.cInBbq; render(); });
+cInFire.addEventListener('click', function () { state.cInFire = !state.cInFire; render(); });
+[cDate, cOutPeople, cInPeople, cNote].forEach(function (el) {
+  el.addEventListener('input', render);
+});
 tabNormal.addEventListener('click', function () {
   state.group = false;
   if (people.value === '8') people.value = '2';
