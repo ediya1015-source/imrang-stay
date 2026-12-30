@@ -3,508 +3,499 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IMRANG STAY | 양산 독채 풀빌라 · 실내 자쿠지 · 글램핑</title>
-<meta name="description" content="영남 알프스 아래 하루 한 팀만을 위한 양산 독채 풀빌라 임랑스테이. 사계절 무료 실내 자쿠지, 프라이빗 캠핑존·글램핑, 르라보·다이슨 어메니티.">
+<title>임랑스테이 | IMRANG STAY</title>
+<meta name="description" content="영남 알프스 아래 하루 한 팀만을 위한 양산 독채 풀빌라 임랑스테이. 사계절 무료 실내 자쿠지, 프라이빗 캠핑존, 르라보·다이슨 어메니티.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="IMRANG STAY | 양산 독채 풀빌라 · 실내 자쿠지 · 글램핑">
-<meta property="og:description" content="하루 한 팀, 온전한 쉼의 건축 스테이. 사계절 무료 실내 자쿠지와 프라이빗 캠핑존.">
+<meta property="og:title" content="임랑스테이 | IMRANG STAY">
+<meta property="og:description" content="푸른 산과 맑은 계곡 사이, 온전한 쉼의 공간. 사계절 실내 자쿠지와 프라이빗 캠핑존.">
 <meta property="og:image" content="https://ediya1015-source.github.io/imrang-stay/img/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --white:#ffffff;
-  --off:#f7f7f5;
-  --dark:#151816;
-  --dark-soft:#1e221f;
-  --ink:#171717;
-  --muted:#6d6d6a;
-  --line:#e5e5e0;
-  --dark-line:rgba(255,255,255,.16);
+  --bg:#f5f3ef;
+  --ink:#2b2926;
+  --text:#4a4641;
+  --muted:#7d7770;
+  --line:#dedad2;
+  --line-dark:#2b2926;
+  --pill:#3b3835;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
   margin:0; padding:0;
-  background:var(--white); color:var(--ink);
+  background:var(--bg); color:var(--text);
   font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
-  font-size:15px; line-height:1.75; word-break:keep-all;
-  padding-bottom:calc(68px + env(safe-area-inset-bottom));
+  font-size:14.5px; line-height:1.85; word-break:keep-all;
 }
 a{color:inherit; text-decoration:none}
 img{display:block; max-width:100%}
 
-/* Header */
+/* Transparent Floating Header (Waon style) */
 .hdr{
-  position:sticky; top:0; z-index:40;
-  background:rgba(255,255,255,.94); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  color:#fff;
+  padding:18px 20px 14px;
+  transition:background .25s ease, color .25s ease, border-color .25s ease;
+  border-bottom:1px solid transparent;
+}
+.hdr.scrolled{
+  background:rgba(255,255,255,.96);
+  color:var(--ink);
+  border-bottom-color:var(--line);
+  padding:12px 20px;
 }
 .hdr-in{
-  max-width:1160px; margin:0 auto; padding:14px 20px;
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  max-width:1100px; margin:0 auto;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  position:relative;
 }
-.logo{
+.emblem{
+  width:38px; height:38px; border-radius:50%;
+  border:1.5px solid currentColor;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Noto Serif KR",serif; font-size:12px; letter-spacing:.02em;
+  position:relative;
+}
+.emblem::after{
+  content:""; position:absolute; inset:2px; border-radius:50%;
+  border:1px solid currentColor; opacity:.45;
+  transform:rotate(18deg) scaleX(.95);
+}
+.nav{
+  display:flex; align-items:center; justify-content:center; gap:28px;
   font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:20px; letter-spacing:.14em; font-weight:500; white-space:nowrap;
+  font-size:16px; letter-spacing:.06em; font-weight:500;
 }
-.logo small{
-  font-family:Pretendard,sans-serif; font-size:11px; letter-spacing:.08em;
-  color:var(--muted); margin-left:8px; font-weight:400;
-}
-.nav{display:flex; gap:18px; font-size:13px; letter-spacing:.04em; color:var(--muted); overflow-x:auto; white-space:nowrap}
-.nav a:hover{color:var(--ink)}
-.hdr-cta{
-  display:none; padding:8px 18px; font-size:13px; letter-spacing:.04em;
-  border:1px solid var(--ink); background:var(--ink); color:#fff; white-space:nowrap;
+.nav a{opacity:.88; transition:opacity .2s}
+.nav a:hover, .nav a.active{opacity:1; font-weight:600}
+.hdr-right{
+  position:absolute; right:0; bottom:2px;
+  display:none; align-items:center; gap:14px; font-size:13px; opacity:.9;
 }
 
-/* Split Editorial Hero */
+/* Full-bleed Hero */
 .hero{
-  max-width:1160px; margin:0 auto;
-  display:grid; grid-template-columns:1fr;
+  position:relative; width:100%; height:72vh; min-height:460px; max-height:760px;
+  background:#221f1c; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; text-align:center;
 }
-.hero-photo{position:relative; overflow:hidden; background:var(--dark)}
-.hero-photo img{width:100%; height:56vh; min-height:360px; max-height:680px; object-fit:cover}
-.hero-copy{
-  padding:32px 22px 40px;
-  display:flex; flex-direction:column; justify-content:center;
+.hero img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; filter:brightness(.74);
+}
+.hero::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,.12) 45%, rgba(0,0,0,.32) 100%);
+}
+.hero-title{
+  position:relative; z-index:2; color:#fff; padding:0 20px; margin-top:44px;
+}
+.hero-title h1{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:400; font-size:34px; letter-spacing:.08em; margin:0;
+}
+.hero-title p{
+  font-family:"Noto Serif KR",serif; font-weight:300;
+  font-size:13px; letter-spacing:.14em; margin:10px 0 0; opacity:.88;
+}
+
+/* Container */
+.wrap{max-width:980px; margin:0 auto; padding:0 24px}
+
+/* Centered Notice + Dark Pill CTA (Waon signature) */
+.notice{
+  padding:56px 0 48px; text-align:center;
   border-bottom:1px solid var(--line);
 }
-.kicker{
-  font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:13px; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--muted); margin:0 0 12px;
+.notice .top-line{
+  width:100%; height:1px; background:var(--line); margin-bottom:44px;
 }
-.hero h1{
-  font-family:"Noto Serif KR",serif; font-weight:500;
-  font-size:32px; line-height:1.3; letter-spacing:-.02em; margin:0 0 14px;
+.notice h2{
+  font-family:"Noto Serif KR",serif; font-weight:500; font-size:18px;
+  color:var(--ink); margin:0 0 18px; letter-spacing:.02em;
 }
-.hero .desc{color:var(--muted); font-size:15px; line-height:1.8; margin:0 0 26px; max-width:400px}
-.hero-meta{
-  display:grid; grid-template-columns:repeat(3,1fr);
-  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  margin-bottom:26px;
+.notice p{
+  margin:0 0 12px; font-size:14px; color:var(--text); line-height:1.9;
 }
-.hero-meta div{padding:12px 6px; text-align:center}
-.hero-meta div + div{border-left:1px solid var(--line)}
-.hero-meta b{display:block; font-size:13px; font-weight:600; color:var(--ink)}
-.hero-meta span{display:block; font-size:11px; color:var(--muted); margin-top:2px; letter-spacing:.02em}
-.actions{display:flex; gap:10px; flex-wrap:wrap}
-.btn{
+.pill-btn{
   display:inline-flex; align-items:center; justify-content:center;
-  min-height:46px; padding:0 24px; font-size:14px; font-weight:500;
-  letter-spacing:.03em; border:1px solid var(--ink); cursor:pointer;
+  margin-top:26px;
+  min-width:132px; height:42px; padding:0 32px;
+  background:var(--pill); color:#fff;
+  border-radius:999px; font-size:13.5px; font-weight:500;
+  letter-spacing:.04em; border:none; cursor:pointer;
+  transition:opacity .2s;
 }
-.btn.solid{background:var(--ink); color:#fff}
-.btn.outline{background:transparent; color:var(--ink)}
-.btn.white{background:#fff; border-color:#fff; color:var(--dark)}
-.btn.wline{background:transparent; border-color:rgba(255,255,255,.42); color:#fff}
+.pill-btn:hover{opacity:.88}
+.pill-sub{
+  display:block; margin-top:12px; font-size:12px; color:var(--muted);
+}
 
-/* Index strip */
-.index-bar{
-  max-width:1160px; margin:0 auto; padding:18px 22px;
-  display:flex; gap:20px; overflow-x:auto; white-space:nowrap;
+/* Two-Column Hairline Grid (Waon reservation body) */
+.grid-2{
+  display:grid; grid-template-columns:1fr; gap:44px;
+  padding:56px 0 28px;
+}
+.col{display:flex; flex-direction:column; gap:44px}
+.block{
+  border-top:1px solid var(--line-dark);
+  padding-top:22px;
+}
+.block h3{
+  font-family:"Noto Serif KR",serif; font-weight:500; font-size:16px;
+  color:var(--ink); margin:0 0 16px; letter-spacing:-.01em;
+}
+.block p{margin:0 0 8px; font-size:14px; color:var(--text)}
+.block ul{list-style:none; margin:0; padding:0}
+.block ul li{
+  font-size:13.5px; color:var(--text); line-height:1.85;
+  padding-left:10px; position:relative; margin-bottom:4px;
+}
+.block ul li::before{
+  content:"-"; position:absolute; left:0; color:var(--muted);
+}
+
+/* Waon hairline tables */
+.w-table{
+  width:100%; border-collapse:collapse; margin-top:6px;
+  font-size:13.5px; font-variant-numeric:tabular-nums;
+}
+.w-table th, .w-table td{
+  padding:11px 4px; text-align:left;
   border-bottom:1px solid var(--line);
+  font-weight:400; color:var(--text);
+}
+.w-table th{
+  color:var(--ink); font-weight:500; border-bottom:1px solid #c9c3b8;
+  font-size:13px;
+}
+.w-table td:last-child, .w-table th:last-child{text-align:right}
+.w-note{margin-top:14px; font-size:12.5px; color:var(--muted); line-height:1.8}
+
+/* Quiet Story / Space Photo Sections */
+.story{
+  padding:64px 0 56px; text-align:center;
+  border-bottom:1px solid var(--line);
+}
+.story .label{
   font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:13px; letter-spacing:.12em; color:var(--muted);
+  font-size:13px; letter-spacing:.18em; color:var(--muted);
+  text-transform:uppercase; margin:0 0 12px;
 }
-.index-bar a span{color:var(--ink); margin-right:6px}
+.story h2{
+  font-family:"Noto Serif KR",serif; font-weight:400; font-size:22px;
+  color:var(--ink); margin:0 0 18px; letter-spacing:-.01em;
+}
+.story p{
+  max-width:520px; margin:0 auto; font-size:14px; color:var(--text); line-height:2;
+}
 
-/* Generic section */
-.sec{max-width:1160px; margin:0 auto; padding:64px 22px}
-.sec-head{
-  display:flex; flex-direction:column; gap:8px; margin-bottom:28px;
-  padding-bottom:16px; border-bottom:1px solid var(--line);
+.spaces{
+  padding:56px 0; border-bottom:1px solid var(--line);
 }
-.sec-num{
+.space-row{
+  display:grid; grid-template-columns:1fr; gap:20px; margin-bottom:44px;
+}
+.space-row:last-child{margin-bottom:0}
+.space-row .imgs{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.space-row img{width:100%; aspect-ratio:4/3; object-fit:cover}
+.space-cap{display:flex; flex-direction:column; justify-content:center}
+.space-cap span{
   font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:14px; letter-spacing:.18em; color:var(--muted);
+  font-size:12px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase;
 }
-.sec h2{
-  font-family:"Noto Serif KR",serif; font-weight:500;
-  font-size:26px; letter-spacing:-.02em; margin:0;
+.space-cap h4{
+  font-family:"Noto Serif KR",serif; font-weight:500; font-size:17px;
+  color:var(--ink); margin:4px 0 8px;
 }
-.sec-sub{color:var(--muted); font-size:14px; margin:0}
+.space-cap p{margin:0; font-size:13.5px; color:var(--text); line-height:1.85}
 
-/* Dark moody jacuzzi spread */
-.dark-band{background:var(--dark); color:#f3f2ee}
-.dark-band .sec{padding-top:72px; padding-bottom:72px}
-.dark-band .sec-head{border-bottom-color:var(--dark-line)}
-.dark-band .sec-num, .dark-band .sec-sub{color:rgba(255,255,255,.6)}
-.split{display:grid; grid-template-columns:1fr; gap:24px; align-items:center}
-.split-imgs{display:grid; grid-template-columns:1.2fr .8fr; gap:8px}
-.split-imgs img{width:100%; height:100%; aspect-ratio:4/5; object-fit:cover}
-.split-text p{color:rgba(255,255,255,.78); font-size:15px; line-height:1.9; margin:0 0 18px}
-.spec-line{
-  display:grid; grid-template-columns:1fr;
-  border-top:1px solid var(--dark-line);
+/* Amenities plain list */
+.svc-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px 24px;
+  margin-top:8px; font-size:13.5px;
 }
-.spec-line div{
-  display:flex; justify-content:space-between; gap:12px;
-  padding:11px 0; border-bottom:1px solid var(--dark-line);
-  font-size:14px;
-}
-.spec-line span{color:rgba(255,255,255,.55)}
+.svc-grid div{padding:6px 0; border-bottom:1px solid var(--line); color:var(--text)}
+.svc-grid b{color:var(--ink); font-weight:500; margin-right:6px}
 
-/* Light alternating camping spread */
-.light-spread{display:grid; grid-template-columns:1fr; gap:24px; align-items:center}
-.light-spread .pair{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-.light-spread .pair img{width:100%; aspect-ratio:4/3; object-fit:cover}
-.light-spec{border-top:1px solid var(--line); margin-top:18px}
-.light-spec div{
-  display:flex; justify-content:space-between; gap:12px;
-  padding:11px 0; border-bottom:1px solid var(--line); font-size:14px;
+/* Location */
+.loc{
+  padding:52px 0 68px;
+  border-top:1px solid var(--line-dark);
+  margin-top:32px;
 }
-.light-spec span{color:var(--muted)}
+.loc h3{
+  font-family:"Noto Serif KR",serif; font-weight:500; font-size:16px;
+  color:var(--ink); margin:0 0 14px;
+}
+.loc p{margin:0 0 10px; font-size:14px; color:var(--text); line-height:1.9}
+.loc-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+.text-link{
+  display:inline-flex; align-items:center;
+  padding:8px 18px; border:1px solid #c9c3b8; border-radius:999px;
+  font-size:13px; color:var(--ink);
+  transition:border-color .2s;
+}
+.text-link:hover{border-color:var(--ink)}
 
-/* Amenities gallery */
-.off-band{background:var(--off)}
-.amen-grid{display:grid; grid-template-columns:1fr; gap:28px; align-items:center}
-.amen-grid img{width:100%; aspect-ratio:16/10; object-fit:cover}
-.amen-list{
-  list-style:none; margin:0; padding:0;
-  display:grid; grid-template-columns:1fr 1fr; gap:0;
-  border-top:1px solid var(--line);
+/* Nearby small strip */
+.nb-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;
 }
-.amen-list li{
-  padding:12px 10px 12px 0; border-bottom:1px solid var(--line);
-  font-size:14px;
-}
-.amen-list li b{display:block; font-size:11px; color:var(--muted); font-weight:400; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px}
-
-/* Rate Ledger */
-.ledger{display:grid; grid-template-columns:1fr; gap:36px}
-.ledger-col h3{
-  font-family:"Noto Serif KR",serif; font-weight:500; font-size:20px;
-  margin:0 0 4px; display:flex; align-items:baseline; justify-content:space-between;
-}
-.ledger-col h3 small{font-family:Pretendard,sans-serif; font-size:12px; color:var(--muted); font-weight:400}
-.tbl{width:100%; border-collapse:collapse; margin-top:12px; border-top:1px solid var(--ink); font-variant-numeric:tabular-nums}
-.tbl td{padding:13px 0; border-bottom:1px solid var(--line); font-size:14px}
-.tbl td:last-child{text-align:right; font-weight:600}
-.tbl .sub{display:block; font-size:12px; color:var(--muted); font-weight:400}
-.fine{margin-top:12px; font-size:13px; color:var(--muted); line-height:1.7}
-
-.rule-strip{
-  display:grid; grid-template-columns:repeat(2,1fr);
-  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  margin-top:36px;
-}
-.rule-strip div{padding:16px 12px; text-align:center}
-.rule-strip b{display:block; font-size:11px; color:var(--muted); font-weight:400; letter-spacing:.1em; margin-bottom:4px}
-.rule-strip span{font-size:14px; font-weight:500}
-
-/* Nearby horizontal strip */
-.nearby{display:grid; grid-template-columns:1fr 1fr; gap:14px}
-.nb img{width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:8px}
-.nb b{display:block; font-family:"Cormorant Garamond",Georgia,serif; font-size:12px; letter-spacing:.12em; color:var(--muted); font-weight:500}
-.nb span{display:block; font-size:14px; font-weight:500; margin-top:1px}
-
-/* Event strip */
-.event-line{
-  max-width:1160px; margin:0 auto; padding:26px 22px;
-  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  display:flex; flex-direction:column; gap:6px;
-}
-.event-line b{font-family:"Cormorant Garamond",Georgia,serif; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink)}
-.event-line p{margin:0; font-size:14px; color:var(--muted)}
-.event-line strong{color:var(--ink)}
-
-/* Location + Final Booking */
-.loc-grid{display:grid; grid-template-columns:1fr; gap:20px; align-items:center}
-.loc-addr{font-family:"Noto Serif KR",serif; font-size:21px; font-weight:500; margin:0 0 6px}
-.loc-tip{font-size:14px; color:var(--muted); margin:0 0 18px}
-.loc-btns{display:flex; flex-wrap:wrap; gap:8px}
-
-.close-band{
-  background:var(--dark); color:#fff; text-align:center; padding:76px 22px;
-}
-.close-band .kicker{color:rgba(255,255,255,.55)}
-.close-band h2{
-  font-family:"Noto Serif KR",serif; font-weight:400; font-size:28px;
-  margin:0 0 12px; letter-spacing:-.02em;
-}
-.close-band p{color:rgba(255,255,255,.68); font-size:14px; margin:0 auto 28px; max-width:380px}
-.close-btns{display:flex; flex-direction:column; gap:10px; max-width:340px; margin:0 auto}
+.nb-grid img{width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:6px}
+.nb-grid span{display:block; font-size:12.5px; color:var(--text)}
+.nb-grid small{display:block; font-size:11px; color:var(--muted)}
 
 footer{
-  background:var(--dark); color:rgba(255,255,255,.5);
-  border-top:1px solid var(--dark-line);
-  padding:28px 22px; font-size:12px; line-height:1.9; text-align:center;
+  border-top:1px solid var(--line);
+  padding:36px 24px 48px; text-align:center;
+  font-size:12px; color:var(--muted); line-height:2;
 }
-footer a{color:rgba(255,255,255,.78)}
+footer b{color:var(--ink); font-weight:500}
+footer a{color:var(--text)}
 
-/* Sticky mobile bar */
-.mbar{
-  position:fixed; left:0; right:0; bottom:0; z-index:50;
-  background:var(--white); border-top:1px solid var(--line);
-  display:grid; grid-template-columns:1fr 1.8fr;
-  padding-bottom:env(safe-area-inset-bottom);
-}
-.mbar a{
-  display:flex; align-items:center; justify-content:center;
-  min-height:54px; font-size:14px; font-weight:500; letter-spacing:.03em;
-}
-.mbar a.call{color:var(--ink)}
-.mbar a.book{background:var(--dark); color:#fff}
-
-@media (min-width:820px){
-  body{padding-bottom:0}
-  .mbar{display:none}
-  .hdr-cta{display:inline-flex; align-items:center}
-  .hero{grid-template-columns:1.15fr .85fr; align-items:stretch}
-  .hero-photo img{height:100%; max-height:76vh}
-  .hero-copy{padding:48px 48px 48px 52px; border-bottom:0; border-left:1px solid var(--line)}
-  .hero h1{font-size:42px}
-  .sec{padding:92px 32px}
-  .sec-head{flex-direction:row; align-items:baseline; justify-content:space-between}
-  .split{grid-template-columns:1.15fr .85fr; gap:56px}
-  .light-spread{grid-template-columns:.85fr 1.15fr; gap:56px}
-  .amen-grid{grid-template-columns:1.1fr .9fr; gap:48px}
-  .ledger{grid-template-columns:1fr 1fr; gap:56px}
-  .rule-strip{grid-template-columns:repeat(4,1fr)}
-  .nearby{grid-template-columns:repeat(4,1fr); gap:18px}
-  .event-line{flex-direction:row; align-items:center; justify-content:space-between; gap:24px}
-  .close-btns{flex-direction:row; max-width:none; justify-content:center}
+@media (min-width:760px){
+  .hdr-right{display:flex}
+  .nav{gap:42px; font-size:17px}
+  .hero-title h1{font-size:44px}
+  .grid-2{grid-template-columns:1fr 1fr; gap:64px}
+  .space-row{grid-template-columns:1.25fr .75fr; gap:36px; align-items:center}
+  .space-row.rev{grid-template-columns:.75fr 1.25fr}
+  .space-row.rev .imgs{order:2}
+  .nb-grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 <body>
 
-<header class="hdr">
+<header id="hdr" class="hdr">
   <div class="hdr-in">
-    <a class="logo" href="#top">IMRANG<small>양산 임랑스테이</small></a>
+    <a href="#top" class="emblem" aria-label="임랑스테이">林浪</a>
     <nav class="nav">
-      <a href="#jacuzzi">자쿠지</a>
-      <a href="#camping">캠핑존</a>
-      <a href="#amenities">어메니티</a>
-      <a href="#rates">요금</a>
-      <a href="#location">위치</a>
+      <a href="#story">Story</a>
+      <a href="#service">Service</a>
+      <a href="#space">Space</a>
+      <a href="#reservation" class="active">Reservation</a>
     </nav>
-    <a class="hdr-cta" href="#reserve">예약하기</a>
+    <div class="hdr-right">
+      <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:050713600721">Tel</a>
+    </div>
   </div>
 </header>
 
 <section id="top" class="hero">
-  <div class="hero-photo">
-    <img src="img/cover.jpg" alt="양산 임랑스테이 독채 풀빌라 내부 전경">
-  </div>
-  <div class="hero-copy">
-    <p class="kicker">Private Villa · Yangsan</p>
-    <h1>영남 알프스 아래,<br>온전한 하루의 쉼</h1>
-    <p class="desc">푸른 산과 맑은 계곡 사이 하루 한 팀만을 위해 비워 둔 독채 풀빌라. 사계절 실내 자쿠지와 프라이빗 캠핑존을 조용히 누려보세요.</p>
-    <div class="hero-meta">
-      <div><b>독채 1팀</b><span>본채 · 별채</span></div>
-      <div><b>무료 자쿠지</b><span>사계절 온수</span></div>
-      <div><b>최대 8인</b><span>단체 예약 가능</span></div>
-    </div>
-    <div class="actions">
-      <a class="btn solid" href="#reserve">실시간 예약</a>
-      <a class="btn outline" href="#jacuzzi">공간 보기</a>
-    </div>
+  <img src="img/cover.jpg" alt="양산 임랑스테이 독채 풀빌라">
+  <div class="hero-title">
+    <h1>Reservation</h1>
+    <p>양산 임랑스테이 · 하루 한 팀 독채</p>
   </div>
 </section>
 
-<nav class="index-bar">
-  <a href="#jacuzzi"><span>01</span>JACUZZI</a>
-  <a href="#camping"><span>02</span>CAMPING</a>
-  <a href="#amenities"><span>03</span>AMENITIES</a>
-  <a href="#rates"><span>04</span>RATES</a>
-  <a href="#nearby"><span>05</span>AROUND</a>
-  <a href="#location"><span>06</span>LOCATION</a>
-</nav>
+<main class="wrap">
 
-<!-- 01 Jacuzzi Dark Band -->
-<div id="jacuzzi" class="dark-band">
-  <section class="sec">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">01 — SIGNATURE SPA</div>
-        <h2>사계절 실내 자쿠지</h2>
+  <!-- Waon-style Centered Notice & Pill Button -->
+  <section id="reservation" class="notice">
+    <div class="top-line"></div>
+    <h2>안내드립니다</h2>
+    <p>영남 알프스 아래 하루 한 팀만을 위해 비워 둔 독채 풀빌라입니다.<br>
+    실시간 빈 객실 조회 및 예약은 아래 ‘예약하기’ 버튼에서 바로 진행하실 수 있습니다.</p>
+    <p>예약 확정 후 입실 당일 오후에 모바일 이용 안내문을 보내드리며,<br>
+    출입문 비밀번호는 입실 당일 오후 2시 50분경 별도 문자로 발송됩니다.</p>
+    <a class="pill-btn" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">예약하기</a>
+    <span class="pill-sub">단체(본채+별채 6~8인) 문의 · 0507-1360-0721</span>
+  </section>
+
+  <!-- Signature 2-Column Hairline Grid -->
+  <section class="grid-2">
+    <div class="col">
+      <div class="block">
+        <h3>체크인 - 아웃</h3>
+        <p>15:00 - 11:00</p>
+        <p class="w-note" style="margin-top:6px">시간 초과 시 시간당 30,000원 추가 (사전 문의 필수)</p>
       </div>
-      <p class="sec-sub">날씨 걱정 없이, 추가요금 없이 온전히</p>
+
+      <div class="block">
+        <h3>당부의 글</h3>
+        <ul>
+          <li>예약된 게스트 외 방문자 입실은 불가합니다.</li>
+          <li>반려동물 동반 입실은 불가합니다. (환불 없이 퇴실)</li>
+          <li>전 공간 금연입니다. (전자담배 포함)</li>
+          <li>실내에서 생선·육류 등 냄새와 연기가 강한 음식 조리는 삼가주세요.</li>
+          <li>밤 10시 이후 야외 정숙을 부탁드립니다.</li>
+          <li>방범을 위해 대문 방향 등 외부 CCTV가 설치되어 있습니다.</li>
+          <li>시설 및 집기 파손·훼손 시 변상비가 청구될 수 있습니다.</li>
+          <li>주변 자연 환경 특성상 해충이 유입될 수 있는 점 양해 부탁드립니다.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>자쿠지 · 캠핑존 안내</h3>
+        <ul>
+          <li>사계절 실내 자쿠지는 무료로 이용하실 수 있습니다.</li>
+          <li>온수 이용 시 반드시 보일러 ‘온수 버튼’을 켜고 사용해 주세요.</li>
+          <li>물 받기까지 약 2~3시간 소요되며, 사용 후 배수 및 환기를 부탁드립니다.</li>
+          <li>캠핑존은 하·동절기 냉·난방기가 완비된 전용 공간입니다.</li>
+          <li>캠핑존 바베큐·모닥불은 사전 예약 옵션으로, 미예약 시 사용이 불가합니다.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>리뷰 이벤트</h3>
+        <p>인스타그램 팔로우·태그 게시물 또는 네이버 리뷰를 남겨주시면 매달 베스트 리뷰를 추첨해 <strong>르라보(Le Labo) 어메니티</strong>를 랜덤 증정해 드립니다.</p>
+      </div>
     </div>
-    <div class="split">
-      <div class="split-imgs">
-        <img src="img/jacuzzi2.jpg" alt="임랑스테이 돌담뷰 실내 자쿠지">
-        <img src="img/jacuzzi1.jpg" alt="임랑스테이 세면 공간과 스파 무드">
+
+    <div class="col">
+      <div class="block">
+        <h3>가격</h3>
+        <table class="w-table">
+          <thead>
+            <tr>
+              <th>구분 (기준/최대)</th>
+              <th>주중 (일-목)</th>
+              <th>금 / 토·공휴일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>본채 독채 (2/4인)</td>
+              <td>300,000원</td>
+              <td>350,000 / 400,000원</td>
+            </tr>
+            <tr>
+              <td>성수기 (7-8월)</td>
+              <td colspan="2" style="text-align:right">450,000원</td>
+            </tr>
+            <tr>
+              <td>본채+별채 (6/8인)</td>
+              <td colspan="2" style="text-align:right">별도 문의</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="w-note">
+          - 기준 인원 초과 시 1인당 30,000원 추가됩니다.<br>
+          - 연박 할인: 2박부터 1박당 30,000원 할인 적용<br>
+          - 캠핑존 옵션(본채): 바베큐 30,000원 / 모닥불 20,000원<br>
+          - 캠핑존 옵션(단체): 바베큐 50,000원 / 모닥불 30,000원
+        </p>
       </div>
-      <div class="split-text">
-        <p>돌담을 마주한 조용한 실내 공간에 온수를 가득 받아 즐기는 대형 자쿠지입니다. 비가 오는 날에도, 한겨울 영하의 밤에도 따뜻하게 온천욕 같은 휴식을 누리실 수 있습니다.</p>
-        <div class="spec-line">
-          <div><span>이용 요금</span><b>무료 (0원)</b></div>
-          <div><span>운영 계절</span><b>사계절 상시</b></div>
-          <div><span>제공 물품</span><b>천연 입욕제</b></div>
+
+      <div class="block">
+        <h3>환불 규정</h3>
+        <p class="w-note" style="margin:0 0 10px">환불 시 아래의 기준일에 따른 환불 금액을 드립니다.</p>
+        <table class="w-table">
+          <tbody>
+            <tr><td>이용 10일 전까지</td><td>총 결제금액의 100% 환불</td></tr>
+            <tr><td>이용 9~7일 전까지</td><td>총 결제금액의 50% 환불</td></tr>
+            <tr><td>이용 6일 전 ~ 당일</td><td>변경 / 환불 불가</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <h3>상업적 촬영 및 대관 안내</h3>
+        <p>사전 협의되지 않은 상업 목적의 사진·영상 촬영 및 대관은 불가합니다.</p>
+        <p>촬영·대관 문의는 아래 연락처 또는 인스타그램 DM으로 브랜드 / 인원 / 일시 / 연락처를 남겨주세요.</p>
+        <p class="w-note" style="margin-top:8px">문의 0507-1360-0721 · @imrang_stay</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="story">
+    <p class="label">Story</p>
+    <h2>푸른 산과 맑은 계곡 사이, 임랑스테이</h2>
+    <p>태고의 자연을 간직한 양산 원동면의 조용한 마을. 대청마루에서 들리는 바람 소리, 돌담을 마주한 따뜻한 실내 자쿠지, 저녁빛이 내려앉는 프라이빗 캠핑존까지. 오직 한 팀에게만 허락된 온전한 쉼의 시간을 경험해 보세요.</p>
+  </section>
+
+  <!-- Space Gallery -->
+  <section id="space" class="spaces">
+    <div class="space-row">
+      <div class="imgs">
+        <img src="img/jacuzzi2.jpg" alt="돌담뷰 실내 자쿠지">
+        <img src="img/jacuzzi1.jpg" alt="임랑스테이 욕실 공간">
+      </div>
+      <div class="space-cap">
+        <span>01 · Spa</span>
+        <h4>사계절 무료 실내 자쿠지</h4>
+        <p>돌담을 바라보며 따뜻한 온수에 몸을 담그는 전용 스파 공간입니다. 날씨와 계절에 관계없이 무료로 즐기실 수 있으며, 천연 입욕제를 함께 제공해 드립니다.</p>
+      </div>
+    </div>
+
+    <div class="space-row rev">
+      <div class="imgs">
+        <img src="img/camp1.jpg" alt="프라이빗 캠핑존">
+        <img src="img/camp2.jpg" alt="캠핑존 내부">
+      </div>
+      <div class="space-cap">
+        <span>02 · Camping</span>
+        <h4>프라이빗 캠핑존</h4>
+        <p>냉·난방기가 완비된 단독 글램핑 공간에서 우리 일행만의 바베큐와 모닥불을 즐겨보세요. 기본 캠핑 도구와 조미료가 깔끔하게 비치되어 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service / Amenities -->
+  <section id="service" style="padding:52px 0; border-bottom:1px solid var(--line)">
+    <div class="space-row">
+      <div>
+        <img src="img/tea.jpg" alt="임랑스테이 다기 세트" style="width:100%; aspect-ratio:16/10; object-fit:cover">
+      </div>
+      <div class="space-cap">
+        <span>03 · Service</span>
+        <h4>머무는 손님을 위한 비품</h4>
+        <div class="svc-grid">
+          <div><b>Bath</b>르라보 어메니티</div>
+          <div><b>Hair</b>다이슨 드라이어</div>
+          <div><b>Sound</b>제네바 스피커</div>
+          <div><b>Kitchen</b>드롱기 전기포트</div>
+          <div><b>Coffee</b>핸드드립 도구</div>
+          <div><b>Wear</b>호텔식 바스가운</div>
+          <div><b>Cook</b>2구 인덕션 · 4인 식기</div>
+          <div><b>Park</b>전용 주차 3대</div>
         </div>
       </div>
     </div>
   </section>
-</div>
 
-<!-- 02 Camping Light Band -->
-<section id="camping" class="sec">
-  <div class="sec-head">
-    <div>
-      <div class="sec-num">02 — OUTDOOR</div>
-      <h2>프라이빗 캠핑존</h2>
+  <!-- Location + Nearby -->
+  <section id="location" class="loc">
+    <h3>오시는 길</h3>
+    <p>경남 양산시 원동면 장선1길 31-20 임랑스테이</p>
+    <p>내비게이션은 꼭 <strong>‘티맵 고속도로 우선’</strong>으로 설정해 오시면 가장 편안하게 오실 수 있습니다.<br>
+    주택 내부에 최대 3대까지 주차 가능한 전용 주차장이 마련되어 있습니다.</p>
+    <div class="loc-links">
+      <a class="text-link" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="text-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EB%82%A8%20%EC%96%91%EC%82%B0%EC%8B%9C%20%EC%9B%90%EB%8F%99%EB%A9%B4%20%EC%9E%A5%EC%84%A01%EA%B8%B8%2031-20" target="_blank" rel="noopener">카카오맵</a>
+      <a class="text-link" href="way.html?v=3">영상 길 안내</a>
     </div>
-    <p class="sec-sub">여름엔 시원하고 겨울엔 따뜻한 전용 글램핑</p>
-  </div>
-  <div class="light-spread">
-    <div>
-      <p style="color:var(--muted); font-size:15px; line-height:1.9; margin:0">냉·난방기가 설치된 단독 캠핑존에서 우리 일행만의 저녁을 보내세요. 기본 캠핑 용품과 조미료, 가스, 비품류가 정갈하게 비치되어 있어 무거운 짐 없이 가볍게 오셔도 충분합니다.</p>
-      <div class="light-spec">
-        <div><span>냉·난방</span><b>하·동절기 완비</b></div>
-        <div><span>본채(2~4인) 옵션</span><b>바베큐 3만 / 모닥불 2만</b></div>
-        <div><span>단체(6~8인) 옵션</span><b>바베큐 5만 / 모닥불 3만</b></div>
-      </div>
-    </div>
-    <div class="pair">
-      <img src="img/camp1.jpg" alt="임랑스테이 프라이빗 캠핑존 외관">
-      <img src="img/camp2.jpg" alt="임랑스테이 글램핑 내부 공간">
-    </div>
-  </div>
-</section>
 
-<!-- 03 Amenities Off-White Band -->
-<div id="amenities" class="off-band">
-  <section class="sec">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">03 — DETAILS</div>
-        <h2>엄선된 어메니티</h2>
-      </div>
-      <p class="sec-sub">머무는 손님의 손끝에 닿는 것들</p>
-    </div>
-    <div class="amen-grid">
-      <img src="img/tea.jpg" alt="임랑스테이 다기 세트와 공간 디테일">
-      <ul class="amen-list">
-        <li><b>Bath</b>르라보 어메니티</li>
-        <li><b>Hair</b>다이슨 드라이어</li>
-        <li><b>Sound</b>제네바 스피커</li>
-        <li><b>Kettle</b>드롱기 전기포트</li>
-        <li><b>Coffee</b>핸드드립 도구</li>
-        <li><b>Wear</b>호텔식 바스가운</li>
-        <li><b>Kitchen</b>4인 식기 · 2구 인덕션</li>
-        <li><b>Parking</b>전용 주차 최대 3대</li>
-      </ul>
+    <div class="nb-grid">
+      <div><img src="img/falls.jpg" alt="철구소계곡"><span>철구소계곡</span><small>차량 5분</small></div>
+      <div><img src="img/ganwoljae.jpg" alt="영남 알프스 간월재"><span>영남 알프스 간월재</span><small>차량 10분</small></div>
+      <div><img src="img/ski.jpg" alt="에덴밸리 루지"><span>에덴밸리 · 루지</span><small>차량 15분</small></div>
+      <div><img src="img/dam.jpg" alt="밀양댐 전망대"><span>밀양댐 전망대</span><small>차량 20분</small></div>
     </div>
   </section>
-</div>
 
-<!-- 04 Rates Ledger -->
-<section id="rates" class="sec">
-  <div class="sec-head">
-    <div>
-      <div class="sec-num">04 — STAY &amp; RATES</div>
-      <h2>객실 및 요금 안내</h2>
-    </div>
-    <p class="sec-sub">본채 독채(2~4인) · 본채+별채 단체(6~8인)</p>
-  </div>
-
-  <div class="ledger">
-    <div class="ledger-col">
-      <h3>본채 독채 <small>기준 2인 · 최대 4인</small></h3>
-      <table class="tbl">
-        <tr><td>평수기<span class="sub">일요일 ~ 목요일</span></td><td>300,000원</td></tr>
-        <tr><td>금요일</td><td>350,000원</td></tr>
-        <tr><td>토요일 · 공휴일</td><td>400,000원</td></tr>
-        <tr><td>성수기<span class="sub">7월 · 8월</span></td><td>450,000원</td></tr>
-      </table>
-      <p class="fine">인원 추가 1인 30,000원 · 연박(2박부터) 1박당 30,000원 할인</p>
-    </div>
-
-    <div class="ledger-col">
-      <h3>본채 + 별채 <small>기준 6인 · 최대 8인</small></h3>
-      <table class="tbl">
-        <tr><td>숙박 요금<span class="sub">날짜 · 인원별 상이</span></td><td>별도 문의</td></tr>
-        <tr><td>캠핑존 바베큐<span class="sub">숯 · 장작 · 철망 제공</span></td><td>50,000원</td></tr>
-        <tr><td>모닥불<span class="sub">야외 불멍</span></td><td>30,000원</td></tr>
-      </table>
-      <p class="fine">가족 모임·소규모 워크숍에 적합합니다. 일정과 요금은 예약처나 전화로 편하게 문의해 주세요.</p>
-    </div>
-  </div>
-
-  <div class="rule-strip">
-    <div><b>CHECK-IN</b><span>오후 15:00</span></div>
-    <div><b>CHECK-OUT</b><span>오전 11:00</span></div>
-    <div><b>PETS</b><span>동반 불가</span></div>
-    <div><b>SMOKING</b><span>전 공간 금연</span></div>
-  </div>
-</section>
-
-<!-- Review Event -->
-<div class="event-line">
-  <b>Review Event</b>
-  <p>인스타그램 팔로우·태그 게시물 또는 네이버 리뷰를 남겨주시면 매달 추첨을 통해 <strong>르라보(Le Labo) 어메니티</strong>를 증정합니다.</p>
-</div>
-
-<!-- 05 Nearby -->
-<section id="nearby" class="sec">
-  <div class="sec-head">
-    <div>
-      <div class="sec-num">05 — AROUND</div>
-      <h2>주변 볼거리</h2>
-    </div>
-    <p class="sec-sub">차로 5~20분 거리의 영남 알프스</p>
-  </div>
-  <div class="nearby">
-    <div class="nb"><img src="img/falls.jpg" alt="철구소계곡"><b>5 MIN BY CAR</b><span>철구소계곡</span></div>
-    <div class="nb"><img src="img/ganwoljae.jpg" alt="영남 알프스 간월재"><b>10 MIN BY CAR</b><span>영남 알프스 간월재</span></div>
-    <div class="nb"><img src="img/ski.jpg" alt="에덴밸리 레저모아타운 루지"><b>15 MIN BY CAR</b><span>에덴밸리 · 루지</span></div>
-    <div class="nb"><img src="img/dam.jpg" alt="밀양댐 전망대"><b>20 MIN BY CAR</b><span>밀양댐 전망대</span></div>
-  </div>
-</section>
-
-<!-- 06 Location -->
-<div id="location" class="off-band">
-  <section class="sec">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">06 — LOCATION</div>
-        <h2>오시는 길</h2>
-      </div>
-      <p class="sec-sub">티맵 고속도로 우선 검색 권장</p>
-    </div>
-    <div class="loc-grid">
-      <div>
-        <p class="loc-addr">경남 양산시 원동면 장선1길 31-20</p>
-        <p class="loc-tip">내비게이션은 꼭 ‘티맵 고속도로 우선’으로 설정해 오시면 가장 편안합니다. 주택 내부 전용 주차장(최대 3대)을 이용하실 수 있습니다.</p>
-        <div class="loc-btns">
-          <a class="btn outline" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">네이버 지도</a>
-          <a class="btn outline" href="https://map.kakao.com/link/search/%EA%B2%BD%EB%82%A8%20%EC%96%91%EC%82%B0%EC%8B%9C%20%EC%9B%90%EB%8F%99%EB%A9%B4%20%EC%9E%A5%EC%84%A01%EA%B8%B8%2031-20" target="_blank" rel="noopener">카카오맵</a>
-          <a class="btn outline" href="way.html?v=3">영상 길 안내</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- Reservation Closer -->
-<div id="reserve" class="close-band">
-  <p class="kicker">Reservation</p>
-  <h2>원하시는 날짜로 바로 예약하세요</h2>
-  <p>실시간 빈 객실 확인과 안전한 결제는 네이버 예약에서 바로 진행하실 수 있습니다.</p>
-  <div class="close-btns">
-    <a class="btn white" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">네이버 예약으로 이동</a>
-    <a class="btn wline" href="tel:050713600721">전화 문의 0507-1360-0721</a>
-    <a class="btn wline" href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">Instagram @imrang_stay</a>
-  </div>
-</div>
+</main>
 
 <footer>
-  <div><b>IMRANG STAY</b> · 양산 임랑스테이 · 경남 양산시 원동면 장선1길 31-20</div>
-  <div>문의 <a href="tel:050713600721">0507-1360-0721</a> · <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">@imrang_stay</a></div>
-  <div style="margin-top:4px;opacity:.7">© Imrang Stay. All rights reserved.</div>
+  <div><b>임랑스테이 (IMRANG STAY)</b> · 경남 양산시 원동면 장선1길 31-20</div>
+  <div>예약 및 문의 <a href="tel:050713600721">0507-1360-0721</a> · Instagram <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">@imrang_stay</a></div>
+  <div style="margin-top:6px; opacity:.7">© IMRANG STAY. All rights reserved.</div>
 </footer>
 
-<div class="mbar">
-  <a class="call" href="tel:050713600721">전화 문의</a>
-  <a class="book" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">네이버 예약하기</a>
-</div>
-
+<script>
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', () => {
+  hdr.classList.toggle('scrolled', scrollY > 60);
+}, {passive:true});
+</script>
 </body>
 </html>
