@@ -63,16 +63,16 @@ img{display:block; max-width:100%}
   position:relative;
 }
 .emblem{
-  width:38px; height:38px; border-radius:50%;
-  border:1.5px solid currentColor;
   display:flex; align-items:center; justify-content:center;
-  font-family:"Noto Serif KR",serif; font-size:12px; letter-spacing:.02em;
-  position:relative;
+  line-height:0;
 }
-.emblem::after{
-  content:""; position:absolute; inset:2px; border-radius:50%;
-  border:1px solid currentColor; opacity:.45;
-  transform:rotate(18deg) scaleX(.95);
+.emblem img{
+  height:48px; width:auto; display:block;
+  transition:filter .3s ease, height .3s ease;
+}
+.hdr.scrolled .emblem img{
+  height:40px;
+  filter:brightness(0.12);
 }
 .nav{
   display:flex; align-items:center; justify-content:center; gap:24px;
@@ -280,7 +280,7 @@ footer a{color:var(--text)}
       <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">Instagram</a>
       <a href="tel:050713600721">Tel</a>
     </div>
-    <a href="#top" class="emblem" aria-label="임랑스테이">林浪</a>
+    <a href="#top" class="emblem" aria-label="임랑스테이"><img src="img/imrang_logo_white.png" alt="林浪 IMRANG STAY"></a>
     <div class="lang-bar" role="group" aria-label="Language">
       <button type="button" data-lang="ko" class="active">한</button>
       <button type="button" data-lang="en">EN</button>
