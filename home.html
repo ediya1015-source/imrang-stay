@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="임랑스테이 | IMRANG STAY">
 <meta property="og:description" content="푸른 산과 맑은 계곡 사이, 온전한 쉼의 공간. 사계절 실내 자쿠지와 프라이빗 캠핑존.">
-<meta property="og:image" content="https://ediya1015-source.github.io/imrang-stay/img/cover.jpg">
+<meta property="og:image" content="https://ediya1015-source.github.io/imrang-stay/img/porch_doors.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ img{display:block; max-width:100%}
 .hdr{
   position:fixed; top:0; left:0; right:0; z-index:50;
   color:#fff;
-  padding:18px 20px 14px;
+  padding:16px 20px 14px;
   transition:background .25s ease, color .25s ease, border-color .25s ease;
   border-bottom:1px solid transparent;
 }
@@ -46,11 +46,11 @@ img{display:block; max-width:100%}
   background:rgba(255,255,255,.96);
   color:var(--ink);
   border-bottom-color:var(--line);
-  padding:12px 20px;
+  padding:11px 20px;
 }
 .hdr-in{
-  max-width:1100px; margin:0 auto;
-  display:flex; flex-direction:column; align-items:center; gap:10px;
+  max-width:1120px; margin:0 auto;
+  display:flex; flex-direction:column; align-items:center; gap:9px;
   position:relative;
 }
 .emblem{
@@ -66,15 +66,28 @@ img{display:block; max-width:100%}
   transform:rotate(18deg) scaleX(.95);
 }
 .nav{
-  display:flex; align-items:center; justify-content:center; gap:28px;
+  display:flex; align-items:center; justify-content:center; gap:24px;
   font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:16px; letter-spacing:.06em; font-weight:500;
+  font-size:15.5px; letter-spacing:.06em; font-weight:500;
 }
 .nav a{opacity:.88; transition:opacity .2s}
 .nav a:hover, .nav a.active{opacity:1; font-weight:600}
-.hdr-right{
-  position:absolute; right:0; bottom:2px;
-  display:none; align-items:center; gap:14px; font-size:13px; opacity:.9;
+
+/* Language Switcher */
+.lang-bar{
+  position:absolute; right:0; top:6px;
+  display:flex; align-items:center; gap:6px;
+  font-size:11px; letter-spacing:.08em;
+}
+.lang-bar button{
+  background:transparent; border:0; color:inherit; opacity:.6;
+  cursor:pointer; padding:2px 4px; font:inherit;
+  border-bottom:1px solid transparent;
+}
+.lang-bar button.active{opacity:1; font-weight:600; border-bottom-color:currentColor}
+.hdr-left{
+  position:absolute; left:0; top:8px;
+  display:none; align-items:center; gap:14px; font-size:12px; opacity:.88;
 }
 
 /* Full-bleed Hero */
@@ -85,66 +98,56 @@ img{display:block; max-width:100%}
 }
 .hero img{
   position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; filter:brightness(.74);
+  object-fit:cover; object-position:center 55%;
+  filter:brightness(.76);
 }
 .hero::after{
   content:""; position:absolute; inset:0;
-  background:linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,.12) 45%, rgba(0,0,0,.32) 100%);
+  background:linear-gradient(to bottom, rgba(0,0,0,.42) 0%, rgba(0,0,0,.12) 45%, rgba(0,0,0,.34) 100%);
 }
 .hero-title{
-  position:relative; z-index:2; color:#fff; padding:0 20px; margin-top:44px;
+  position:relative; z-index:2; color:#fff; padding:0 20px; margin-top:46px;
 }
 .hero-title h1{
   font-family:"Cormorant Garamond",Georgia,serif;
-  font-weight:400; font-size:34px; letter-spacing:.08em; margin:0;
+  font-weight:400; font-size:36px; letter-spacing:.08em; margin:0;
 }
 .hero-title p{
   font-family:"Noto Serif KR",serif; font-weight:300;
-  font-size:13px; letter-spacing:.14em; margin:10px 0 0; opacity:.88;
+  font-size:13px; letter-spacing:.14em; margin:10px 0 0; opacity:.9;
 }
 
 /* Container */
-.wrap{max-width:980px; margin:0 auto; padding:0 24px}
+.wrap{max-width:1000px; margin:0 auto; padding:0 24px}
 
-/* Centered Notice + Dark Pill CTA (Waon signature) */
+/* Centered Notice + Dark Pill CTA */
 .notice{
-  padding:56px 0 48px; text-align:center;
+  padding:52px 0 48px; text-align:center;
   border-bottom:1px solid var(--line);
 }
-.notice .top-line{
-  width:100%; height:1px; background:var(--line); margin-bottom:44px;
-}
+.notice .top-line{width:100%; height:1px; background:var(--line); margin-bottom:44px}
 .notice h2{
   font-family:"Noto Serif KR",serif; font-weight:500; font-size:18px;
   color:var(--ink); margin:0 0 18px; letter-spacing:.02em;
 }
-.notice p{
-  margin:0 0 12px; font-size:14px; color:var(--text); line-height:1.9;
-}
+.notice p{margin:0 0 12px; font-size:14px; color:var(--text); line-height:1.95}
 .pill-btn{
   display:inline-flex; align-items:center; justify-content:center;
-  margin-top:26px;
-  min-width:132px; height:42px; padding:0 32px;
+  margin-top:26px; min-width:136px; height:42px; padding:0 34px;
   background:var(--pill); color:#fff;
   border-radius:999px; font-size:13.5px; font-weight:500;
-  letter-spacing:.04em; border:none; cursor:pointer;
-  transition:opacity .2s;
+  letter-spacing:.04em; border:none; cursor:pointer; transition:opacity .2s;
 }
 .pill-btn:hover{opacity:.88}
-.pill-sub{
-  display:block; margin-top:12px; font-size:12px; color:var(--muted);
-}
+.pill-sub{display:block; margin-top:12px; font-size:12px; color:var(--muted)}
 
-/* Two-Column Hairline Grid (Waon reservation body) */
+/* Two-Column Hairline Grid */
 .grid-2{
   display:grid; grid-template-columns:1fr; gap:44px;
   padding:56px 0 28px;
 }
 .col{display:flex; flex-direction:column; gap:44px}
-.block{
-  border-top:1px solid var(--line-dark);
-  padding-top:22px;
-}
+.block{border-top:1px solid var(--line-dark); padding-top:22px}
 .block h3{
   font-family:"Noto Serif KR",serif; font-weight:500; font-size:16px;
   color:var(--ink); margin:0 0 16px; letter-spacing:-.01em;
@@ -155,11 +158,8 @@ img{display:block; max-width:100%}
   font-size:13.5px; color:var(--text); line-height:1.85;
   padding-left:10px; position:relative; margin-bottom:4px;
 }
-.block ul li::before{
-  content:"-"; position:absolute; left:0; color:var(--muted);
-}
+.block ul li::before{content:"-"; position:absolute; left:0; color:var(--muted)}
 
-/* Waon hairline tables */
 .w-table{
   width:100%; border-collapse:collapse; margin-top:6px;
   font-size:13.5px; font-variant-numeric:tabular-nums;
@@ -169,14 +169,11 @@ img{display:block; max-width:100%}
   border-bottom:1px solid var(--line);
   font-weight:400; color:var(--text);
 }
-.w-table th{
-  color:var(--ink); font-weight:500; border-bottom:1px solid #c9c3b8;
-  font-size:13px;
-}
+.w-table th{color:var(--ink); font-weight:500; border-bottom:1px solid #c9c3b8; font-size:13px}
 .w-table td:last-child, .w-table th:last-child{text-align:right}
 .w-note{margin-top:14px; font-size:12.5px; color:var(--muted); line-height:1.8}
 
-/* Quiet Story / Space Photo Sections */
+/* Story Section */
 .story{
   padding:64px 0 56px; text-align:center;
   border-bottom:1px solid var(--line);
@@ -190,62 +187,55 @@ img{display:block; max-width:100%}
   font-family:"Noto Serif KR",serif; font-weight:400; font-size:22px;
   color:var(--ink); margin:0 0 18px; letter-spacing:-.01em;
 }
-.story p{
-  max-width:520px; margin:0 auto; font-size:14px; color:var(--text); line-height:2;
-}
+.story p{max-width:520px; margin:0 auto 32px; font-size:14px; color:var(--text); line-height:2}
+.story-photos{display:grid; grid-template-columns:1.2fr .8fr; gap:10px}
+.story-photos img{width:100%; height:100%; aspect-ratio:4/3; object-fit:cover}
 
-.spaces{
-  padding:56px 0; border-bottom:1px solid var(--line);
-}
-.space-row{
-  display:grid; grid-template-columns:1fr; gap:20px; margin-bottom:44px;
-}
+/* Space Magazine Gallery */
+.spaces{padding:60px 0; border-bottom:1px solid var(--line)}
+.space-row{display:grid; grid-template-columns:1fr; gap:20px; margin-bottom:52px}
 .space-row:last-child{margin-bottom:0}
 .space-row .imgs{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.space-row .imgs.single{grid-template-columns:1fr}
 .space-row img{width:100%; aspect-ratio:4/3; object-fit:cover}
+.space-row img.tall{aspect-ratio:3/4}
 .space-cap{display:flex; flex-direction:column; justify-content:center}
 .space-cap span{
   font-family:"Cormorant Garamond",Georgia,serif;
   font-size:12px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase;
 }
 .space-cap h4{
-  font-family:"Noto Serif KR",serif; font-weight:500; font-size:17px;
+  font-family:"Noto Serif KR",serif; font-weight:500; font-size:18px;
   color:var(--ink); margin:4px 0 8px;
 }
-.space-cap p{margin:0; font-size:13.5px; color:var(--text); line-height:1.85}
+.space-cap p{margin:0; font-size:13.5px; color:var(--text); line-height:1.9}
 
-/* Amenities plain list */
+/* Service / Amenities */
 .svc-grid{
-  display:grid; grid-template-columns:1fr 1fr; gap:12px 24px;
+  display:grid; grid-template-columns:1fr 1fr; gap:10px 24px;
   margin-top:8px; font-size:13.5px;
 }
 .svc-grid div{padding:6px 0; border-bottom:1px solid var(--line); color:var(--text)}
 .svc-grid b{color:var(--ink); font-weight:500; margin-right:6px}
 
 /* Location */
-.loc{
-  padding:52px 0 68px;
-  border-top:1px solid var(--line-dark);
-  margin-top:32px;
-}
+.loc{padding:52px 0 68px; border-top:1px solid var(--line-dark); margin-top:32px}
+.loc-top{display:grid; grid-template-columns:1fr; gap:24px; align-items:center}
+.loc-top img{width:100%; aspect-ratio:4/3; object-fit:cover}
 .loc h3{
   font-family:"Noto Serif KR",serif; font-weight:500; font-size:16px;
   color:var(--ink); margin:0 0 14px;
 }
 .loc p{margin:0 0 10px; font-size:14px; color:var(--text); line-height:1.9}
-.loc-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+.loc-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
 .text-link{
   display:inline-flex; align-items:center;
   padding:8px 18px; border:1px solid #c9c3b8; border-radius:999px;
-  font-size:13px; color:var(--ink);
-  transition:border-color .2s;
+  font-size:13px; color:var(--ink); transition:border-color .2s;
 }
 .text-link:hover{border-color:var(--ink)}
 
-/* Nearby small strip */
-.nb-grid{
-  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;
-}
+.nb-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px}
 .nb-grid img{width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:6px}
 .nb-grid span{display:block; font-size:12.5px; color:var(--text)}
 .nb-grid small{display:block; font-size:11px; color:var(--muted)}
@@ -259,13 +249,14 @@ footer b{color:var(--ink); font-weight:500}
 footer a{color:var(--text)}
 
 @media (min-width:760px){
-  .hdr-right{display:flex}
-  .nav{gap:42px; font-size:17px}
+  .hdr-left{display:flex}
+  .nav{gap:40px; font-size:17px}
   .hero-title h1{font-size:44px}
   .grid-2{grid-template-columns:1fr 1fr; gap:64px}
   .space-row{grid-template-columns:1.25fr .75fr; gap:36px; align-items:center}
   .space-row.rev{grid-template-columns:.75fr 1.25fr}
   .space-row.rev .imgs{order:2}
+  .loc-top{grid-template-columns:1fr 1fr; gap:40px}
   .nb-grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
@@ -274,54 +265,56 @@ footer a{color:var(--text)}
 
 <header id="hdr" class="hdr">
   <div class="hdr-in">
+    <div class="hdr-left">
+      <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:050713600721">Tel</a>
+    </div>
     <a href="#top" class="emblem" aria-label="임랑스테이">林浪</a>
+    <div class="lang-bar" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" class="active">KO</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ja">JA</button>
+      <button type="button" data-lang="zh">ZH</button>
+    </div>
     <nav class="nav">
       <a href="#story">Story</a>
       <a href="#service">Service</a>
       <a href="#space">Space</a>
       <a href="#reservation" class="active">Reservation</a>
     </nav>
-    <div class="hdr-right">
-      <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">Instagram</a>
-      <a href="tel:050713600721">Tel</a>
-    </div>
   </div>
 </header>
 
 <section id="top" class="hero">
-  <img src="img/cover.jpg" alt="양산 임랑스테이 독채 풀빌라">
+  <img src="img/porch_doors.jpg" alt="양산 임랑스테이 대청마루 격자문">
   <div class="hero-title">
-    <h1>Reservation</h1>
-    <p>양산 임랑스테이 · 하루 한 팀 독채</p>
+    <h1 data-i18n="heroTitle">Reservation</h1>
+    <p data-i18n="heroSub">양산 임랑스테이 · 하루 한 팀 독채</p>
   </div>
 </section>
 
 <main class="wrap">
 
-  <!-- Waon-style Centered Notice & Pill Button -->
   <section id="reservation" class="notice">
     <div class="top-line"></div>
-    <h2>안내드립니다</h2>
-    <p>영남 알프스 아래 하루 한 팀만을 위해 비워 둔 독채 풀빌라입니다.<br>
-    실시간 빈 객실 조회 및 예약은 아래 ‘예약하기’ 버튼에서 바로 진행하실 수 있습니다.</p>
-    <p>예약 확정 후 입실 당일 오후에 모바일 이용 안내문을 보내드리며,<br>
-    출입문 비밀번호는 입실 당일 오후 2시 50분경 별도 문자로 발송됩니다.</p>
-    <a class="pill-btn" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">예약하기</a>
-    <span class="pill-sub">단체(본채+별채 6~8인) 문의 · 0507-1360-0721</span>
+    <h2 data-i18n="noticeTitle">안내드립니다</h2>
+    <p data-i18n="noticeP1">영남 알프스 아래 하루 한 팀만을 위해 비워 둔 독채 풀빌라입니다.<br>실시간 빈 객실 조회 및 예약은 아래 ‘예약하기’ 버튼에서 바로 진행하실 수 있습니다.</p>
+    <p data-i18n="noticeP2">예약 확정 후 입실 당일 오후에 모바일 이용 안내문을 보내드리며,<br>출입문 비밀번호는 입실 당일 오후 2시 50분경 별도 문자로 발송됩니다.</p>
+    <a class="pill-btn" data-i18n="reserveBtn" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">예약하기</a>
+    <span class="pill-sub" data-i18n="reserveSub">단체(본채+별채 6~8인) 문의 · 0507-1360-0721</span>
   </section>
 
-  <!-- Signature 2-Column Hairline Grid -->
   <section class="grid-2">
     <div class="col">
       <div class="block">
-        <h3>체크인 - 아웃</h3>
+        <h3 data-i18n="checkTitle">체크인 - 아웃</h3>
         <p>15:00 - 11:00</p>
-        <p class="w-note" style="margin-top:6px">시간 초과 시 시간당 30,000원 추가 (사전 문의 필수)</p>
+        <p class="w-note" style="margin-top:6px" data-i18n="checkNote">시간 초과 시 시간당 30,000원 추가 (사전 문의 필수)</p>
       </div>
 
       <div class="block">
-        <h3>당부의 글</h3>
-        <ul>
+        <h3 data-i18n="rulesTitle">당부의 글</h3>
+        <ul data-i18n-list="rulesList">
           <li>예약된 게스트 외 방문자 입실은 불가합니다.</li>
           <li>반려동물 동반 입실은 불가합니다. (환불 없이 퇴실)</li>
           <li>전 공간 금연입니다. (전자담배 포함)</li>
@@ -334,8 +327,8 @@ footer a{color:var(--text)}
       </div>
 
       <div class="block">
-        <h3>자쿠지 · 캠핑존 안내</h3>
-        <ul>
+        <h3 data-i18n="spaInfoTitle">자쿠지 · 캠핑존 안내</h3>
+        <ul data-i18n-list="spaInfoList">
           <li>사계절 실내 자쿠지는 무료로 이용하실 수 있습니다.</li>
           <li>온수 이용 시 반드시 보일러 ‘온수 버튼’을 켜고 사용해 주세요.</li>
           <li>물 받기까지 약 2~3시간 소요되며, 사용 후 배수 및 환기를 부탁드립니다.</li>
@@ -345,39 +338,39 @@ footer a{color:var(--text)}
       </div>
 
       <div class="block">
-        <h3>리뷰 이벤트</h3>
-        <p>인스타그램 팔로우·태그 게시물 또는 네이버 리뷰를 남겨주시면 매달 베스트 리뷰를 추첨해 <strong>르라보(Le Labo) 어메니티</strong>를 랜덤 증정해 드립니다.</p>
+        <h3 data-i18n="eventTitle">리뷰 이벤트</h3>
+        <p data-i18n="eventDesc">인스타그램 팔로우·태그 게시물 또는 네이버 리뷰를 남겨주시면 매달 베스트 리뷰를 추첨해 <strong>르라보(Le Labo) 어메니티</strong>를 랜덤 증정해 드립니다.</p>
       </div>
     </div>
 
     <div class="col">
       <div class="block">
-        <h3>가격</h3>
+        <h3 data-i18n="priceTitle">가격</h3>
         <table class="w-table">
           <thead>
             <tr>
-              <th>구분 (기준/최대)</th>
-              <th>주중 (일-목)</th>
-              <th>금 / 토·공휴일</th>
+              <th data-i18n="thRoom">구분 (기준/최대)</th>
+              <th data-i18n="thWeekday">주중 (일-목)</th>
+              <th data-i18n="thWeekend">금 / 토·공휴일</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>본채 독채 (2/4인)</td>
+              <td data-i18n="tdMain">본채 독채 (2/4인)</td>
               <td>300,000원</td>
               <td>350,000 / 400,000원</td>
             </tr>
             <tr>
-              <td>성수기 (7-8월)</td>
+              <td data-i18n="tdPeak">성수기 (7-8월)</td>
               <td colspan="2" style="text-align:right">450,000원</td>
             </tr>
             <tr>
-              <td>본채+별채 (6/8인)</td>
-              <td colspan="2" style="text-align:right">별도 문의</td>
+              <td data-i18n="tdGroup">본채+별채 (6/8인)</td>
+              <td colspan="2" style="text-align:right" data-i18n="tdAsk">별도 문의</td>
             </tr>
           </tbody>
         </table>
-        <p class="w-note">
+        <p class="w-note" data-i18n="priceNote">
           - 기준 인원 초과 시 1인당 30,000원 추가됩니다.<br>
           - 연박 할인: 2박부터 1박당 30,000원 할인 적용<br>
           - 캠핑존 옵션(본채): 바베큐 30,000원 / 모닥불 20,000원<br>
@@ -386,10 +379,10 @@ footer a{color:var(--text)}
       </div>
 
       <div class="block">
-        <h3>환불 규정</h3>
-        <p class="w-note" style="margin:0 0 10px">환불 시 아래의 기준일에 따른 환불 금액을 드립니다.</p>
+        <h3 data-i18n="refundTitle">환불 규정</h3>
+        <p class="w-note" style="margin:0 0 10px" data-i18n="refundIntro">환불 시 아래의 기준일에 따른 환불 금액을 드립니다.</p>
         <table class="w-table">
-          <tbody>
+          <tbody data-i18n-rows="refundRows">
             <tr><td>이용 10일 전까지</td><td>총 결제금액의 100% 환불</td></tr>
             <tr><td>이용 9~7일 전까지</td><td>총 결제금액의 50% 환불</td></tr>
             <tr><td>이용 6일 전 ~ 당일</td><td>변경 / 환불 불가</td></tr>
@@ -398,9 +391,9 @@ footer a{color:var(--text)}
       </div>
 
       <div class="block">
-        <h3>상업적 촬영 및 대관 안내</h3>
-        <p>사전 협의되지 않은 상업 목적의 사진·영상 촬영 및 대관은 불가합니다.</p>
-        <p>촬영·대관 문의는 아래 연락처 또는 인스타그램 DM으로 브랜드 / 인원 / 일시 / 연락처를 남겨주세요.</p>
+        <h3 data-i18n="commTitle">상업적 촬영 및 대관 안내</h3>
+        <p data-i18n="commP1">사전 협의되지 않은 상업 목적의 사진·영상 촬영 및 대관은 불가합니다.</p>
+        <p data-i18n="commP2">촬영·대관 문의는 아래 연락처 또는 인스타그램 DM으로 브랜드 / 인원 / 일시 / 연락처를 남겨주세요.</p>
         <p class="w-note" style="margin-top:8px">문의 0507-1360-0721 · @imrang_stay</p>
       </div>
     </div>
@@ -409,33 +402,61 @@ footer a{color:var(--text)}
   <!-- Story -->
   <section id="story" class="story">
     <p class="label">Story</p>
-    <h2>푸른 산과 맑은 계곡 사이, 임랑스테이</h2>
-    <p>태고의 자연을 간직한 양산 원동면의 조용한 마을. 대청마루에서 들리는 바람 소리, 돌담을 마주한 따뜻한 실내 자쿠지, 저녁빛이 내려앉는 프라이빗 캠핑존까지. 오직 한 팀에게만 허락된 온전한 쉼의 시간을 경험해 보세요.</p>
+    <h2 data-i18n="storyTitle">푸른 산과 맑은 계곡 사이, 임랑스테이</h2>
+    <p data-i18n="storyDesc">태고의 자연을 간직한 양산 원동면의 조용한 마을. 대청마루에서 들리는 바람 소리, 돌담을 마주한 따뜻한 실내 자쿠지, 저녁빛이 내려앉는 프라이빗 캠핑존까지. 오직 한 팀에게만 허락된 온전한 쉼의 시간을 경험해 보세요.</p>
+    <div class="story-photos">
+      <img src="img/ext_night.jpg" alt="林浪 임랑스테이 야경 대문">
+      <img src="img/detail_shelf.jpg" alt="달항아리와 짚신 오브제">
+    </div>
   </section>
 
-  <!-- Space Gallery -->
+  <!-- Space Gallery (curated best photos!) -->
   <section id="space" class="spaces">
     <div class="space-row">
       <div class="imgs">
-        <img src="img/jacuzzi2.jpg" alt="돌담뷰 실내 자쿠지">
-        <img src="img/jacuzzi1.jpg" alt="임랑스테이 욕실 공간">
+        <img src="img/spa_wide.jpg" alt="돌담 실내 자쿠지와 평상 공간">
+        <img src="img/spa_moss.jpg" alt="이끼 정원과 라탄 조명 자쿠지">
       </div>
       <div class="space-cap">
-        <span>01 · Spa</span>
-        <h4>사계절 무료 실내 자쿠지</h4>
-        <p>돌담을 바라보며 따뜻한 온수에 몸을 담그는 전용 스파 공간입니다. 날씨와 계절에 관계없이 무료로 즐기실 수 있으며, 천연 입욕제를 함께 제공해 드립니다.</p>
+        <span>01 · Signature Spa</span>
+        <h4 data-i18n="sp1Title">사계절 무료 실내 자쿠지</h4>
+        <p data-i18n="sp1Desc">거친 돌담과 대나무 천장, 작은 이끼 정원이 어우러진 전용 스파 공간입니다. 날씨와 계절에 관계없이 무료로 이용하실 수 있으며, 천연 입욕제와 차를 즐기는 평상이 마련되어 있습니다.</p>
       </div>
     </div>
 
     <div class="space-row rev">
       <div class="imgs">
-        <img src="img/camp1.jpg" alt="프라이빗 캠핑존">
+        <img src="img/room_main_wide.jpg" alt="본채 복층 침실">
+        <img src="img/room_loft.jpg" alt="다락 침실">
+      </div>
+      <div class="space-cap">
+        <span>02 · Main House &amp; Loft</span>
+        <h4 data-i18n="sp2Title">본채 침실 · 다락 공간</h4>
+        <p data-i18n="sp2Desc">깊은 우드 톤 천장과 따뜻한 자연광이 스며드는 본채 침실. 계단 위 아늑한 다락 공간과 호텔식 침구, 바스가운이 준비되어 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="space-row">
+      <div class="imgs">
+        <img src="img/room_annex.jpg" alt="별채 침실" class="tall">
+        <img src="img/spa_night.jpg" alt="밤의 돌담 자쿠지" class="tall">
+      </div>
+      <div class="space-cap">
+        <span>03 · Annex &amp; Night Mood</span>
+        <h4 data-i18n="sp3Title">별채 · 밤의 무드</h4>
+        <p data-i18n="sp3Desc">단체 이용 시 함께 오픈되는 별채 침실과 밤이 되면 은은한 조명으로 물드는 돌담 스파. 가족·지인 모임에 아늑한 프라이버시를 더해 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="space-row rev">
+      <div class="imgs">
+        <img src="img/camp1.jpg" alt="프라이빗 캠핑존 외관">
         <img src="img/camp2.jpg" alt="캠핑존 내부">
       </div>
       <div class="space-cap">
-        <span>02 · Camping</span>
-        <h4>프라이빗 캠핑존</h4>
-        <p>냉·난방기가 완비된 단독 글램핑 공간에서 우리 일행만의 바베큐와 모닥불을 즐겨보세요. 기본 캠핑 도구와 조미료가 깔끔하게 비치되어 있습니다.</p>
+        <span>04 · Camping Zone</span>
+        <h4 data-i18n="sp4Title">프라이빗 캠핑존</h4>
+        <p data-i18n="sp4Desc">냉·난방기가 완비된 단독 글램핑 공간에서 우리 일행만의 바베큐와 모닥불을 즐겨보세요. 기본 캠핑 도구와 조미료가 깔끔하게 비치되어 있습니다.</p>
       </div>
     </div>
   </section>
@@ -443,13 +464,14 @@ footer a{color:var(--text)}
   <!-- Service / Amenities -->
   <section id="service" style="padding:52px 0; border-bottom:1px solid var(--line)">
     <div class="space-row">
-      <div>
-        <img src="img/tea.jpg" alt="임랑스테이 다기 세트" style="width:100%; aspect-ratio:16/10; object-fit:cover">
+      <div class="imgs">
+        <img src="img/bath_stone.jpg" alt="돌 세면대 욕실" class="tall">
+        <img src="img/living_kitchen.jpg" alt="거실과 주방" class="tall">
       </div>
       <div class="space-cap">
-        <span>03 · Service</span>
-        <h4>머무는 손님을 위한 비품</h4>
-        <div class="svc-grid">
+        <span>05 · Service</span>
+        <h4 data-i18n="svcTitle">머무는 손님을 위한 비품</h4>
+        <div class="svc-grid" data-i18n-svc="svcGrid">
           <div><b>Bath</b>르라보 어메니티</div>
           <div><b>Hair</b>다이슨 드라이어</div>
           <div><b>Sound</b>제네바 스피커</div>
@@ -465,37 +487,268 @@ footer a{color:var(--text)}
 
   <!-- Location + Nearby -->
   <section id="location" class="loc">
-    <h3>오시는 길</h3>
-    <p>경남 양산시 원동면 장선1길 31-20 임랑스테이</p>
-    <p>내비게이션은 꼭 <strong>‘티맵 고속도로 우선’</strong>으로 설정해 오시면 가장 편안하게 오실 수 있습니다.<br>
-    주택 내부에 최대 3대까지 주차 가능한 전용 주차장이 마련되어 있습니다.</p>
-    <div class="loc-links">
-      <a class="text-link" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">네이버 지도</a>
-      <a class="text-link" href="https://map.kakao.com/link/search/%EA%B2%BD%EB%82%A8%20%EC%96%91%EC%82%B0%EC%8B%9C%20%EC%9B%90%EB%8F%99%EB%A9%B4%20%EC%9E%A5%EC%84%A01%EA%B8%B8%2031-20" target="_blank" rel="noopener">카카오맵</a>
-      <a class="text-link" href="way.html?v=3">영상 길 안내</a>
+    <div class="loc-top">
+      <div>
+        <h3 data-i18n="locTitle">오시는 길</h3>
+        <p data-i18n="locAddr">경남 양산시 원동면 장선1길 31-20 임랑스테이</p>
+        <p data-i18n="locTip">내비게이션은 꼭 <strong>‘티맵 고속도로 우선’</strong>으로 설정해 오시면 가장 편안하게 오실 수 있습니다.<br>주택 내부에 최대 3대까지 주차 가능한 전용 주차장이 마련되어 있습니다.</p>
+        <div class="loc-links">
+          <a class="text-link" data-i18n="btnNaver" href="https://map.naver.com/p/search/%EC%96%91%EC%82%B0%20%EC%9E%84%EB%9E%91%EC%8A%A4%ED%85%8C%EC%9D%B4" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="text-link" data-i18n="btnKakao" href="https://map.kakao.com/link/search/%EA%B2%BD%EB%82%A8%20%EC%96%91%EC%82%B0%EC%8B%9C%20%EC%9B%90%EB%8F%99%EB%A9%B4%20%EC%9E%A5%EC%84%A01%EA%B8%B8%2031-20" target="_blank" rel="noopener">카카오맵</a>
+          <a class="text-link" data-i18n="btnWay" href="way.html?v=3">영상 길 안내</a>
+        </div>
+      </div>
+      <img src="img/ext_day.jpg" alt="양산 임랑스테이 대문과 산 전경">
     </div>
 
     <div class="nb-grid">
-      <div><img src="img/falls.jpg" alt="철구소계곡"><span>철구소계곡</span><small>차량 5분</small></div>
-      <div><img src="img/ganwoljae.jpg" alt="영남 알프스 간월재"><span>영남 알프스 간월재</span><small>차량 10분</small></div>
-      <div><img src="img/ski.jpg" alt="에덴밸리 루지"><span>에덴밸리 · 루지</span><small>차량 15분</small></div>
-      <div><img src="img/dam.jpg" alt="밀양댐 전망대"><span>밀양댐 전망대</span><small>차량 20분</small></div>
+      <div><img src="img/falls.jpg" alt="철구소계곡"><span data-i18n="nb1">철구소계곡</span><small data-i18n="nb1t">차량 5분</small></div>
+      <div><img src="img/ganwoljae.jpg" alt="영남 알프스 간월재"><span data-i18n="nb2">영남 알프스 간월재</span><small data-i18n="nb2t">차량 10분</small></div>
+      <div><img src="img/ski.jpg" alt="에덴밸리 루지"><span data-i18n="nb3">에덴밸리 · 루지</span><small data-i18n="nb3t">차량 15분</small></div>
+      <div><img src="img/dam.jpg" alt="밀양댐 전망대"><span data-i18n="nb4">밀양댐 전망대</span><small data-i18n="nb4t">차량 20분</small></div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div><b>임랑스테이 (IMRANG STAY)</b> · 경남 양산시 원동면 장선1길 31-20</div>
-  <div>예약 및 문의 <a href="tel:050713600721">0507-1360-0721</a> · Instagram <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">@imrang_stay</a></div>
+  <div><b>임랑스테이 (IMRANG STAY)</b> · <span data-i18n="ftAddr">경남 양산시 원동면 장선1길 31-20</span></div>
+  <div><span data-i18n="ftTel">예약 및 문의</span> <a href="tel:050713600721">0507-1360-0721</a> · Instagram <a href="https://www.instagram.com/imrang_stay/" target="_blank" rel="noopener">@imrang_stay</a></div>
   <div style="margin-top:6px; opacity:.7">© IMRANG STAY. All rights reserved.</div>
 </footer>
 
 <script>
 const hdr = document.getElementById('hdr');
-addEventListener('scroll', () => {
-  hdr.classList.toggle('scrolled', scrollY > 60);
-}, {passive:true});
+addEventListener('scroll', () => { hdr.classList.toggle('scrolled', scrollY > 60); }, {passive:true});
+
+const I18N = {
+  ko: {
+    heroTitle:"Reservation", heroSub:"양산 임랑스테이 · 하루 한 팀 독채",
+    noticeTitle:"안내드립니다",
+    noticeP1:"영남 알프스 아래 하루 한 팀만을 위해 비워 둔 독채 풀빌라입니다.<br>실시간 빈 객실 조회 및 예약은 아래 ‘예약하기’ 버튼에서 바로 진행하실 수 있습니다.",
+    noticeP2:"예약 확정 후 입실 당일 오후에 모바일 이용 안내문을 보내드리며,<br>출입문 비밀번호는 입실 당일 오후 2시 50분경 별도 문자로 발송됩니다.",
+    reserveBtn:"예약하기", reserveSub:"단체(본채+별채 6~8인) 문의 · 0507-1360-0721",
+    checkTitle:"체크인 - 아웃", checkNote:"시간 초과 시 시간당 30,000원 추가 (사전 문의 필수)",
+    rulesTitle:"당부의 글",
+    rulesList:[
+      "예약된 게스트 외 방문자 입실은 불가합니다.",
+      "반려동물 동반 입실은 불가합니다. (환불 없이 퇴실)",
+      "전 공간 금연입니다. (전자담배 포함)",
+      "실내에서 생선·육류 등 냄새와 연기가 강한 음식 조리는 삼가주세요.",
+      "밤 10시 이후 야외 정숙을 부탁드립니다.",
+      "방범을 위해 대문 방향 등 외부 CCTV가 설치되어 있습니다.",
+      "시설 및 집기 파손·훼손 시 변상비가 청구될 수 있습니다.",
+      "주변 자연 환경 특성상 해충이 유입될 수 있는 점 양해 부탁드립니다."
+    ],
+    spaInfoTitle:"자쿠지 · 캠핑존 안내",
+    spaInfoList:[
+      "사계절 실내 자쿠지는 무료로 이용하실 수 있습니다.",
+      "온수 이용 시 반드시 보일러 ‘온수 버튼’을 켜고 사용해 주세요.",
+      "물 받기까지 약 2~3시간 소요되며, 사용 후 배수 및 환기를 부탁드립니다.",
+      "캠핑존은 하·동절기 냉·난방기가 완비된 전용 공간입니다.",
+      "캠핑존 바베큐·모닥불은 사전 예약 옵션으로, 미예약 시 사용이 불가합니다."
+    ],
+    eventTitle:"리뷰 이벤트",
+    eventDesc:"인스타그램 팔로우·태그 게시물 또는 네이버 리뷰를 남겨주시면 매달 베스트 리뷰를 추첨해 <strong>르라보(Le Labo) 어메니티</strong>를 랜덤 증정해 드립니다.",
+    priceTitle:"가격", thRoom:"구분 (기준/최대)", thWeekday:"주중 (일-목)", thWeekend:"금 / 토·공휴일",
+    tdMain:"본채 독채 (2/4인)", tdPeak:"성수기 (7-8월)", tdGroup:"본채+별채 (6/8인)", tdAsk:"별도 문의",
+    priceNote:"- 기준 인원 초과 시 1인당 30,000원 추가됩니다.<br>- 연박 할인: 2박부터 1박당 30,000원 할인 적용<br>- 캠핑존 옵션(본채): 바베큐 30,000원 / 모닥불 20,000원<br>- 캠핑존 옵션(단체): 바베큐 50,000원 / 모닥불 30,000원",
+    refundTitle:"환불 규정", refundIntro:"환불 시 아래의 기준일에 따른 환불 금액을 드립니다.",
+    refundRows:[["이용 10일 전까지","총 결제금액의 100% 환불"],["이용 9~7일 전까지","총 결제금액의 50% 환불"],["이용 6일 전 ~ 당일","변경 / 환불 불가"]],
+    commTitle:"상업적 촬영 및 대관 안내",
+    commP1:"사전 협의되지 않은 상업 목적의 사진·영상 촬영 및 대관은 불가합니다.",
+    commP2:"촬영·대관 문의는 아래 연락처 또는 인스타그램 DM으로 브랜드 / 인원 / 일시 / 연락처를 남겨주세요.",
+    storyTitle:"푸른 산과 맑은 계곡 사이, 임랑스테이",
+    storyDesc:"태고의 자연을 간직한 양산 원동면의 조용한 마을. 대청마루에서 들리는 바람 소리, 돌담을 마주한 따뜻한 실내 자쿠지, 저녁빛이 내려앉는 프라이빗 캠핑존까지. 오직 한 팀에게만 허락된 온전한 쉼의 시간을 경험해 보세요.",
+    sp1Title:"사계절 무료 실내 자쿠지", sp1Desc:"거친 돌담과 대나무 천장, 작은 이끼 정원이 어우러진 전용 스파 공간입니다. 날씨와 계절에 관계없이 무료로 이용하실 수 있으며, 천연 입욕제와 차를 즐기는 평상이 마련되어 있습니다.",
+    sp2Title:"본채 침실 · 다락 공간", sp2Desc:"깊은 우드 톤 천장과 따뜻한 자연광이 스며드는 본채 침실. 계단 위 아늑한 다락 공간과 호텔식 침구, 바스가운이 준비되어 있습니다.",
+    sp3Title:"별채 · 밤의 무드", sp3Desc:"단체 이용 시 함께 오픈되는 별채 침실과 밤이 되면 은은한 조명으로 물드는 돌담 스파. 가족·지인 모임에 아늑한 프라이버시를 더해 줍니다.",
+    sp4Title:"프라이빗 캠핑존", sp4Desc:"냉·난방기가 완비된 단독 글램핑 공간에서 우리 일행만의 바베큐와 모닥불을 즐겨보세요. 기본 캠핑 도구와 조미료가 깔끔하게 비치되어 있습니다.",
+    svcTitle:"머무는 손님을 위한 비품",
+    svcGrid:[["Bath","르라보 어메니티"],["Hair","다이슨 드라이어"],["Sound","제네바 스피커"],["Kitchen","드롱기 전기포트"],["Coffee","핸드드립 도구"],["Wear","호텔식 바스가운"],["Cook","2구 인덕션 · 4인 식기"],["Park","전용 주차 3대"]],
+    locTitle:"오시는 길", locAddr:"경남 양산시 원동면 장선1길 31-20 임랑스테이",
+    locTip:"내비게이션은 꼭 <strong>‘티맵 고속도로 우선’</strong>으로 설정해 오시면 가장 편안하게 오실 수 있습니다.<br>주택 내부에 최대 3대까지 주차 가능한 전용 주차장이 마련되어 있습니다.",
+    btnNaver:"네이버 지도", btnKakao:"카카오맵", btnWay:"영상 길 안내",
+    nb1:"철구소계곡", nb1t:"차량 5분", nb2:"영남 알프스 간월재", nb2t:"차량 10분", nb3:"에덴밸리 · 루지", nb3t:"차량 15분", nb4:"밀양댐 전망대", nb4t:"차량 20분",
+    ftAddr:"경남 양산시 원동면 장선1길 31-20", ftTel:"예약 및 문의"
+  },
+  en: {
+    heroTitle:"Reservation", heroSub:"IMRANG STAY Yangsan · One Private Team per Day",
+    noticeTitle:"Information",
+    noticeP1:"A private pool villa nestled beneath the Yeongnam Alps, reserved for only one group per day.<br>Check real-time availability and book directly through the button below.",
+    noticeP2:"A mobile check-in guide will be sent on the afternoon of arrival.<br>The door passcode is sent separately around 2:50 PM on check-in day.",
+    reserveBtn:"Book Now", reserveSub:"Group stay (Main + Annex, 6–8 guests) · +82-507-1360-0721",
+    checkTitle:"Check-in / Check-out", checkNote:"KRW 30,000 per extra hour (prior notice required)",
+    rulesTitle:"House Rules",
+    rulesList:[
+      "Unregistered visitors are not permitted.",
+      "Pets are not allowed (check-out without refund).",
+      "Strictly non-smoking indoors and outdoors (incl. e-cigarettes).",
+      "Please refrain from cooking fish, meat, or strong-smelling food indoors.",
+      "Please keep quiet outdoors after 10:00 PM.",
+      "Outdoor CCTV is installed at the entrance for security.",
+      "Damages to facilities or furnishings may incur repair fees.",
+      "Due to our natural valley setting, occasional insects may enter."
+    ],
+    spaInfoTitle:"Jacuzzi & Camping Zone",
+    spaInfoList:[
+      "The four-season indoor jacuzzi is complimentary.",
+      "Please turn on the boiler 'Hot Water' button when filling warm water.",
+      "Filling takes about 2–3 hours. Please drain and ventilate after use.",
+      "The private camping zone has heating and air conditioning year-round.",
+      "BBQ and campfire are optional add-ons requiring prior reservation."
+    ],
+    eventTitle:"Review Event",
+    eventDesc:"Follow & tag us on Instagram or leave a Naver review for a monthly chance to win a <strong>Le Labo amenity gift</strong>.",
+    priceTitle:"Rates", thRoom:"Room (Std / Max)", thWeekday:"Sun–Thu", thWeekend:"Fri / Sat & Hol",
+    tdMain:"Main House (2/4)", tdPeak:"Peak (Jul–Aug)", tdGroup:"Main + Annex (6/8)", tdAsk:"Inquiry",
+    priceNote:"- Extra guest: KRW 30,000 per person<br>- Multi-night discount: KRW 30,000 off per additional night<br>- Camping (Main): BBQ KRW 30,000 / Campfire KRW 20,000<br>- Camping (Group): BBQ KRW 50,000 / Campfire KRW 30,000",
+    refundTitle:"Cancellation Policy", refundIntro:"Refunds are processed according to the schedule below.",
+    refundRows:[["10+ days before check-in","100% refund"],["9–7 days before check-in","50% refund"],["6 days prior – Check-in day","Non-refundable"]],
+    commTitle:"Commercial Shooting & Events",
+    commP1:"Unauthorized commercial photo/video shoots and private events are prohibited.",
+    commP2:"Please contact us via phone or Instagram DM with brand, headcount, date, and contact info.",
+    storyTitle:"Between Green Mountains & Clear Valleys",
+    storyDesc:"A quiet village in Wondong-myeon, Yangsan. Wind across the wooden veranda, a stone-walled indoor jacuzzi, and a private camping zone glowing at dusk — all reserved exclusively for your stay.",
+    sp1Title:"Four-Season Indoor Jacuzzi", sp1Desc:"A serene private spa framed by natural stone walls, bamboo ceiling, and a moss garden. Complimentary all year with bath salts and a wooden tea platform.",
+    sp2Title:"Main Bedroom & Loft", sp2Desc:"Warm wood ceilings filled with daylight, a cozy mezzanine loft bedroom, and crisp hotel-grade bedding with bathrobes.",
+    sp3Title:"Annex & Night Atmosphere", sp3Desc:"An additional annex bedroom opened for group stays, paired with the warm evening glow of our stone-walled spa.",
+    sp4Title:"Private Camping Zone", sp4Desc:"Enjoy a private BBQ and campfire in our climate-controlled glamping space, stocked with basic cookware and seasonings.",
+    svcTitle:"Curated Amenities",
+    svcGrid:[["Bath","Le Labo Amenities"],["Hair","Dyson Hair Dryer"],["Sound","Geneva Speaker"],["Kitchen","De'Longhi Kettle"],["Coffee","Pour-over Set"],["Wear","Bathrobes"],["Cook","Induction · Tableware"],["Park","Private Parking (3)"]],
+    locTitle:"Location", locAddr:"31-20 Jangseon 1-gil, Wondong-myeon, Yangsan-si",
+    locTip:"Please select <strong>'TMAP Highway Priority'</strong> for the easiest drive.<br>Private on-site parking accommodates up to 3 cars.",
+    btnNaver:"Naver Map", btnKakao:"Kakao Map", btnWay:"Video Directions",
+    nb1:"Cheolguso Valley", nb1t:"5 min by car", nb2:"Ganwoljae Ridge", nb2t:"10 min by car", nb3:"Eden Valley · Luge", nb3t:"15 min by car", nb4:"Miryang Dam View", nb4t:"20 min by car",
+    ftAddr:"31-20 Jangseon 1-gil, Wondong-myeon, Yangsan-si", ftTel:"Inquiry"
+  },
+  ja: {
+    heroTitle:"Reservation", heroSub:"梁山 イムランステイ · 1日1組限定 貸切",
+    noticeTitle:"ご案内",
+    noticeP1:"嶺南アルプスの麓、1日1組様だけの貸切プールヴィラです。<br>空室状況の確認・ご予約は下の「予約する」ボタンからどうぞ。",
+    noticeP2:"チェックイン当日の午後にモバイル利用案内をお送りします。<br>暗証番号は当日14時50分頃に別途SMSでお知らせいたします。",
+    reserveBtn:"予約する", reserveSub:"団体(本館+別館 6〜8名) お問い合わせ · +82-507-1360-0721",
+    checkTitle:"チェックイン / アウト", checkNote:"延長は1時間あたり30,000ウォン (事前相談必須)",
+    rulesTitle:"お願い",
+    rulesList:[
+      "ご予約人数以外の訪問者は入室いただけません。",
+      "ペットの同伴はご遠慮ください。(返金なし退室)",
+      "全館禁煙です。(電子タバコを含む)",
+      "室内での魚・肉など臭いや煙の強い調理はお控えください。",
+      "22時以降は屋外での静粛をお願いいたします。",
+      "防犯のため玄関付近に屋外CCTVを設置しております。",
+      "施設・備品の破損時は修理費を申し受ける場合があります。",
+      "自然豊かな立地のため、虫が入る場合がございます。"
+    ],
+    spaInfoTitle:"ジャグジー・キャンプゾーン案内",
+    spaInfoList:[
+      "四季を通じて室内ジャグジーは無料でご利用いただけます。",
+      "お湯をご利用の際は必ずボイラーの「温水ボタン」を押してください。",
+      "お湯張りに約2〜3時間かかります。使用後は排水と換気をお願いします。",
+      "キャンプゾーンは冷暖房完備の専用空間です。",
+      "BBQ・焚き火は事前予約制のオプションとなります。"
+    ],
+    eventTitle:"レビューイベント",
+    eventDesc:"Instagramフォロー・タグ投稿またはNaverレビューで、毎月抽選で<strong>ルラボ(Le Labo)アメニティ</strong>をプレゼントします。",
+    priceTitle:"料金", thRoom:"客室 (基準/最大)", thWeekday:"平日 (日-木)", thWeekend:"金 / 土・祝",
+    tdMain:"本館 貸切 (2/4名)", tdPeak:"繁忙期 (7-8月)", tdGroup:"本館+別館 (6/8名)", tdAsk:"お問い合わせ",
+    priceNote:"- 追加人数: 1名あたり30,000ウォン<br>- 連泊割引: 2泊目以降1泊につき30,000ウォン引<br>- キャンプ(本館): BBQ 30,000 / 焚き火 20,000ウォン<br>- キャンプ(団体): BBQ 50,000 / 焚き火 30,000ウォン",
+    refundTitle:"キャンセル規定", refundIntro:"キャンセル時は以下の基準により返金いたします。",
+    refundRows:[["10日前まで","100% 返金"],["9〜7日前","50% 返金"],["6日前〜当日","変更 / 返金不可"]],
+    commTitle:"商用撮影・貸切について",
+    commP1:"事前協議のない商用撮影および貸切イベントはお断りしております。",
+    commP2:"お電話またはInstagram DMにてご連絡ください。",
+    storyTitle:"緑の山と清らかな渓谷の間、イムランステイ",
+    storyDesc:"梁山・院洞面の静かな村。縁側に渡る風の音、石垣に面した室内ジャグジー、夕暮れの専用キャンプゾーン。1組様だけの穏やかな時間をお過ごしください。",
+    sp1Title:"四季無料 室内ジャグジー", sp1Desc:"石垣と竹の天井、苔の庭が調和した専用スパ。季節を問わず無料でご利用いただけます。",
+    sp2Title:"本館寝室・ロフト", sp2Desc:"木の温もりと自然光が差し込む寝室と、居心地の良いロフト空間をご用意しております。",
+    sp3Title:"別館・夜のムード", sp3Desc:"団体利用時に開放される別館と、夜に優しく灯る石垣スパが特別な時間をお届けします。",
+    sp4Title:"プライベートキャンプゾーン", sp4Desc:"冷暖房完備の専用グランピング空間でBBQと焚き火をお楽しみいただけます。",
+    svcTitle:"アメニティ",
+    svcGrid:[["Bath","ルラボ アメニティ"],["Hair","ダイソン ドライヤー"],["Sound","ジュネーブ スピーカー"],["Kitchen","デロンギ ケトル"],["Coffee","ハンドドリップ"],["Wear","バスローブ"],["Cook","IHコンロ・食器"],["Park","専用駐車場 3台"]],
+    locTitle:"アクセス", locAddr:"慶尚南道 梁山市 院洞面 長善1キル 31-20",
+    locTip:"ナビは<strong>「TMAP 高速道路優先」</strong>設定が便利です。<br>敷地内に最大3台駐車可能です。",
+    btnNaver:"Naverマップ", btnKakao:"カカオマップ", btnWay:"動画案内",
+    nb1:"鉄臼所渓谷", nb1t:"車 5分", nb2:"嶺南アルプス 肝月嶺", nb2t:"車 10分", nb3:"エデンバレー・ルージュ", nb3t:"車 15分", nb4:"密陽ダム展望台", nb4t:"車 20分",
+    ftAddr:"慶尚南道 梁山市 院洞面 長善1キル 31-20", ftTel:"お問い合わせ"
+  },
+  zh: {
+    heroTitle:"Reservation", heroSub:"梁山 林浪民宿 · 每日仅接待一组独栋",
+    noticeTitle:"预订须知",
+    noticeP1:"位于岭南阿尔卑斯山脚下，每日仅接待一组客人的独栋泳池别墅。<br>点击下方“立即预订”即可查询实时空房。",
+    noticeP2:"入住当日下午发送手机版入住指南。<br>门锁密码将于入住当日 14:50 左右另行短信发送。",
+    reserveBtn:"立即预订", reserveSub:"团体(主楼+别馆 6~8人) 咨询 · +82-507-1360-0721",
+    checkTitle:"入住 / 退房", checkNote:"超时每小时加收 30,000 韩元 (需提前沟通)",
+    rulesTitle:"入住公约",
+    rulesList:[
+      "谢绝预订人数以外的访客入内。",
+      "不可携带宠物 (违者不予退款并请离)。",
+      "全空间禁烟 (含电子烟)。",
+      "请勿在室内烹饪鱼、肉等油烟较大的食物。",
+      "22:00 后请保持室外安静。",
+      "大门处设有室外监控以保障安全。",
+      "设施或物品损坏可能产生赔偿费用。",
+      "地处自然山谷，偶有蚊虫进入敬请谅解。"
+    ],
+    spaInfoTitle:"泡池 · 露营区说明",
+    spaInfoList:[
+      "四季室内泡池免费使用。",
+      "放热水前请务必打开锅炉“热水按钮”。",
+      "注水约需 2~3 小时，使用后请排水并通风。",
+      "露营区配备四季冷暖空调。",
+      "烧烤与篝火需提前预订，未预订不可使用。"
+    ],
+    eventTitle:"评价有礼",
+    eventDesc:"关注并标记 Instagram 或留下 Naver 评价，每月抽取幸运客人赠送 <strong>Le Labo 洗护礼品</strong>。",
+    priceTitle:"价格", thRoom:"房型 (基准/最多)", thWeekday:"平日 (周日-四)", thWeekend:"周五 / 六及节假日",
+    tdMain:"主楼独栋 (2/4人)", tdPeak:"旺季 (7-8月)", tdGroup:"主楼+别馆 (6/8人)", tdAsk:"另行咨询",
+    priceNote:"- 超出基准人数：每人加收 30,000 韩元<br>- 连住优惠：第 2 晚起每晚立减 30,000 韩元<br>- 露营选项(主楼)：烧烤 30,000 / 篝火 20,000 韩元<br>- 露营选项(团体)：烧烤 50,000 / 篝火 30,000 韩元",
+    refundTitle:"退改政策", refundIntro:"取消预订将按以下标准退款。",
+    refundRows:[["入住 10 天前","退还 100%"],["入住 9~7 天前","退还 50%"],["入住 6 天内及当天","不可变更 / 不予退款"]],
+    commTitle:"商业拍摄与包场",
+    commP1:"未经事前协商禁止商业拍摄与包场活动。",
+    commP2:"请通过电话或 Instagram DM 联系我们。",
+    storyTitle:"青山碧谷间的林浪民宿",
+    storyDesc:"隐于梁山院洞面的静谧山村。檐廊清风、石墙室内泡池、暮色露营庭院，只为一组客人留存的纯粹假期。",
+    sp1Title:"四季免费室内泡池", sp1Desc:"石墙、竹顶与苔藓小景相映成趣，四季免费开放，并配有木质茶台。",
+    sp2Title:"主楼卧室 · 阁楼", sp2Desc:"温润木顶与自然采光相伴，配有温馨阁楼卧室与酒店级床品。",
+    sp3Title:"别馆 · 夜间氛围", sp3Desc:"团体入住开放别馆卧室，夜幕下的石墙泡池更添静谧温暖。",
+    sp4Title:"私密露营区", sp4Desc:"冷暖空调齐全的独立露营空间，尽享烧烤与篝火之夜。",
+    svcTitle:"精选备品",
+    svcGrid:[["Bath","Le Labo 洗护"],["Hair","戴森吹风机"],["Sound","Geneva 音响"],["Kitchen","德龙电水壶"],["Coffee","手冲咖啡器具"],["Wear","浴袍"],["Cook","电磁炉·餐具"],["Park","专属车位 3 个"]],
+    locTitle:"交通指南", locAddr:"庆尚南道 梁山市 院洞面 长善1街 31-20",
+    locTip:"导航请选择<strong>“TMAP 高速优先”</strong>，路况最舒适。<br>院内专属停车场可停 3 辆车。",
+    btnNaver:"Naver 地图", btnKakao:"Kakao 地图", btnWay:"视频指路",
+    nb1:"铁臼所溪谷", nb1t:"车程 5 分钟", nb2:"岭南阿尔卑斯 肝月岭", nb2t:"车程 10 分钟", nb3:"伊甸园谷 · 滑车", nb3t:"车程 15 分钟", nb4:"密阳大坝观景台", nb4t:"车程 20 分钟",
+    ftAddr:"庆尚南道 梁山市 院洞面 长善1街 31-20", ftTel:"预订咨询"
+  }
+};
+
+function setLang(lang){
+  const d = I18N[lang]; if(!d) return;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-bar button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if(d[k] !== undefined) el.innerHTML = d[k];
+  });
+  document.querySelectorAll('[data-i18n-list]').forEach(el => {
+    const k = el.dataset.i18nList;
+    if(d[k]) el.innerHTML = d[k].map(x => `<li>${x}</li>`).join('');
+  });
+  document.querySelectorAll('[data-i18n-rows]').forEach(el => {
+    const k = el.dataset.i18nRows;
+    if(d[k]) el.innerHTML = d[k].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  });
+  document.querySelectorAll('[data-i18n-svc]').forEach(el => {
+    const k = el.dataset.i18nSvc;
+    if(d[k]) el.innerHTML = d[k].map(r => `<div><b>${r[0]}</b>${r[1]}</div>`).join('');
+  });
+}
+
+document.querySelectorAll('.lang-bar button').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+});
 </script>
 </body>
 </html>
