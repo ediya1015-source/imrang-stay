@@ -30,10 +30,10 @@ header{margin-bottom:14px}
 .en{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:14px;color:var(--accent)}
 h1{font-family:Hahmlet,serif;font-size:24px;font-weight:600;margin:2px 0 4px}
 .sub{font-size:14px;color:var(--sub);margin:0}
-.mode-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.mode-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
 .mode-tabs button{
   min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);
-  color:var(--sub);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;
+  color:var(--sub);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:0 4px;
 }
 .mode-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
@@ -86,12 +86,13 @@ pre{
   <header>
     <div class="en">imrang_stay</div>
     <h1>임랑 문자 도우미</h1>
-    <p class="sub">입실 전 · 퇴실(9:00) · 청소 실장님 문자를 바로 복사해 쓰세요.</p>
+    <p class="sub">입실 전 · 비밀번호(2:50) · 퇴실(9:00) · 청소 문자를 바로 복사해 쓰세요.</p>
   </header>
 
   <div class="mode-tabs" role="tablist">
-    <button type="button" id="mCheckin" class="on">입실 안내</button>
-    <button type="button" id="mCheckout">퇴실 (9:00)</button>
+    <button type="button" id="mCheckin" class="on">입실</button>
+    <button type="button" id="mPw">비밀번호</button>
+    <button type="button" id="mCheckout">퇴실</button>
     <button type="button" id="mClean">청소</button>
   </div>
 
@@ -128,6 +129,34 @@ pre{
     <div class="chips">
       <button type="button" id="bbqBtn" class="on">바베큐 유</button>
       <button type="button" id="fireBtn">모닥불 무</button>
+    </div>
+  </div>
+
+  <div class="card hide" id="pwBox">
+    <div class="seg">
+      <button type="button" id="pwNormal" class="on">일반 (2~4인)</button>
+      <button type="button" id="pwGroup">단체 (본채+별채)</button>
+    </div>
+    <p style="margin:10px 0 0;font-size:12.5px;color:var(--sub);line-height:1.45">🔒 입력하신 비밀번호는 <strong>이 휴대폰에만</strong> 저장되며 인터넷에 공개되지 않아요.</p>
+    <div class="row" style="margin-top:12px">
+      <div class="field">
+        <label for="pwGate">대문 (뒷자리 4자리)</label>
+        <input id="pwGate" type="text" placeholder="비우면 자동 문구">
+      </div>
+      <div class="field">
+        <label for="pwMain">본채 비밀번호</label>
+        <input id="pwMain" type="text" placeholder="예: 0000*">
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="field" id="pwAnnexField">
+        <label for="pwAnnex">별채 비밀번호</label>
+        <input id="pwAnnex" type="text" placeholder="예: 0000*">
+      </div>
+      <div class="field">
+        <label for="pwWifi">와이파이 (선택)</label>
+        <input id="pwWifi" type="text" placeholder="예: wifi 비밀번호">
+      </div>
     </div>
   </div>
 
@@ -212,6 +241,7 @@ pre{
 var state = {
   mode: 'checkin',
   group: false,
+  pwGroup: false,
   bbq: true,
   fire: false,
   cOutAnnex: true,
@@ -224,9 +254,18 @@ var state = {
 };
 
 var mCheckin = document.getElementById('mCheckin');
+var mPw = document.getElementById('mPw');
 var mCheckout = document.getElementById('mCheckout');
 var mClean = document.getElementById('mClean');
 var ctrlBox = document.getElementById('ctrlBox');
+var pwBox = document.getElementById('pwBox');
+var pwNormal = document.getElementById('pwNormal');
+var pwGroup = document.getElementById('pwGroup');
+var pwGate = document.getElementById('pwGate');
+var pwMain = document.getElementById('pwMain');
+var pwAnnex = document.getElementById('pwAnnex');
+var pwAnnexField = document.getElementById('pwAnnexField');
+var pwWifi = document.getElementById('pwWifi');
 var cleanBox = document.getElementById('cleanBox');
 var cDate = document.getElementById('cDate');
 var cOutPeople = document.getElementById('cOutPeople');
@@ -399,8 +438,39 @@ function buildClean() {
   return lines.join('\n');
 }
 
+function buildPw() {
+  var g = pwGate.value.trim();
+  var gateText = g ? (g.endsWith('*') ? g : g + '*') : '예약자 휴대폰 뒷자리 4자리*';
+  var mainVal = pwMain.value.trim() || '○○○○*';
+  var annexVal = pwAnnex.value.trim() || '○○○○*';
+  var wifiVal = pwWifi.value.trim();
+  var title = state.pwGroup
+    ? '[임랑 스테이 · 입실 비밀번호 안내 (단체)]'
+    : '[임랑 스테이 · 입실 비밀번호 안내]';
+  var lines = [
+    title,
+    '',
+    '곧 입실 시간(오후 3시)입니다 :-)',
+    '편안한 쉼 되시길 바랍니다.',
+    '',
+    '──────────',
+    '• 대문 : ' + gateText,
+    '• 본채 : ' + mainVal
+  ];
+  if (state.pwGroup) lines.push('• 별채 : ' + annexVal);
+  if (wifiVal) lines.push('• 와이파이 : ' + wifiVal);
+  lines.push('──────────');
+  lines.push('※ 번호 입력 후 맨 끝의 *까지 꼭 눌러 주세요.');
+  lines.push('');
+  lines.push('편안하게 머무시다가 필요한 점 있으시면');
+  lines.push('언제든 편하게 연락 주세요 🌿');
+  lines.push('📞 0507-1360-0721');
+  return lines.join('\n');
+}
+
 function getCurrentText() {
   if (state.mode === 'checkin') return buildCheckin();
+  if (state.mode === 'pw') return buildPw();
   if (state.mode === 'checkout') return buildCheckout();
   return buildClean();
 }
@@ -412,10 +482,17 @@ function styleChip(btn, on, onText, offText) {
 
 function render() {
   mCheckin.classList.toggle('on', state.mode === 'checkin');
+  mPw.classList.toggle('on', state.mode === 'pw');
   mCheckout.classList.toggle('on', state.mode === 'checkout');
   mClean.classList.toggle('on', state.mode === 'clean');
   ctrlBox.classList.toggle('hide', state.mode !== 'checkin');
+  pwBox.classList.toggle('hide', state.mode !== 'pw');
   cleanBox.classList.toggle('hide', state.mode !== 'clean');
+
+  pwNormal.classList.toggle('on', !state.pwGroup);
+  pwGroup.classList.toggle('on', state.pwGroup);
+  pwAnnexField.style.opacity = state.pwGroup ? '1' : '0.45';
+  pwAnnex.disabled = !state.pwGroup;
 
   tabNormal.classList.toggle('on', !state.group);
   tabGroup.classList.toggle('on', state.group);
@@ -443,6 +520,8 @@ function render() {
   if (reviewCardBox) reviewCardBox.style.display = state.mode === 'checkout' ? 'block' : 'none';
   if (state.mode === 'checkin') {
     typeTag.textContent = '입실 안내 · ' + (state.group ? '단체용' : '일반용');
+  } else if (state.mode === 'pw') {
+    typeTag.textContent = '비밀번호 (2:50) · ' + (state.pwGroup ? '단체용' : '일반용');
   } else if (state.mode === 'checkout') {
     typeTag.textContent = '퇴실 안내 (오전 9시)';
   } else {
@@ -451,9 +530,28 @@ function render() {
   preview.textContent = getCurrentText();
 }
 
+try {
+  pwMain.value = localStorage.getItem('imrang_pw_main') || '';
+  pwAnnex.value = localStorage.getItem('imrang_pw_annex') || '';
+  pwWifi.value = localStorage.getItem('imrang_pw_wifi') || '';
+} catch (e) {}
+
 mCheckin.addEventListener('click', function () { state.mode = 'checkin'; render(); });
+mPw.addEventListener('click', function () { state.mode = 'pw'; render(); });
 mCheckout.addEventListener('click', function () { state.mode = 'checkout'; render(); });
 mClean.addEventListener('click', function () { state.mode = 'clean'; render(); });
+pwNormal.addEventListener('click', function () { state.pwGroup = false; render(); });
+pwGroup.addEventListener('click', function () { state.pwGroup = true; render(); });
+[pwGate, pwMain, pwAnnex, pwWifi].forEach(function (el) {
+  el.addEventListener('input', function () {
+    try {
+      localStorage.setItem('imrang_pw_main', pwMain.value);
+      localStorage.setItem('imrang_pw_annex', pwAnnex.value);
+      localStorage.setItem('imrang_pw_wifi', pwWifi.value);
+    } catch (e) {}
+    render();
+  });
+});
 cOutAnnex.addEventListener('click', function () { state.cOutAnnex = !state.cOutAnnex; render(); });
 cOutBbq.addEventListener('click', function () { state.cOutBbq = !state.cOutBbq; render(); });
 cOutFire.addEventListener('click', function () { state.cOutFire = !state.cOutFire; render(); });
