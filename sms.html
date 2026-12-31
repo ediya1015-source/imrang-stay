@@ -190,6 +190,16 @@ pre{
     </div>
     <pre id="preview"></pre>
   </div>
+
+  <div class="card" id="reviewCardBox" style="display:none;text-align:center">
+    <div class="preview-head">
+      <span>첨부용 리뷰 이벤트 카드</span>
+      <span>MMS 사진</span>
+    </div>
+    <img src="img/review_event_card.jpg" alt="임랑스테이 르라보 리뷰 이벤트 카드" style="width:100%;max-width:320px;border-radius:12px;border:1px solid var(--line);display:block;margin:6px auto 12px">
+    <a href="img/review_event_card.jpg" download="임랑스테이_리뷰이벤트카드.jpg" style="display:inline-block;width:100%;padding:12px 16px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px">리뷰 카드 사진 저장</a>
+    <p style="margin:8px 0 0;font-size:12px;color:var(--sub)">버튼이 안 열리면 위 사진을 꾹 눌러 저장하세요.</p>
+  </div>
 </div>
 
 <div class="bar">
@@ -429,6 +439,8 @@ function render() {
   styleChip(cInBbq, state.cInBbq, '바베큐 유', '바베큐 무');
   styleChip(cInFire, state.cInFire, '모닥불 유', '모닥불 무');
 
+  var reviewCardBox = document.getElementById('reviewCardBox');
+  if (reviewCardBox) reviewCardBox.style.display = state.mode === 'checkout' ? 'block' : 'none';
   if (state.mode === 'checkin') {
     typeTag.textContent = '입실 안내 · ' + (state.group ? '단체용' : '일반용');
   } else if (state.mode === 'checkout') {
